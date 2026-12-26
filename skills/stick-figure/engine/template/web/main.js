@@ -18,7 +18,7 @@ const CHUNKS = (() => {
   const ch = []; let cur = null;
   WORDS.forEach((w, i) => {
     const prev = WORDS[i - 1];
-    const brk = !cur || cur.words.length >= 2 || (cur.text + ' ' + w.w).length > 13 || /[.,?!]$/.test(prev ? prev.w : '') || (prev && prev.line !== w.line);
+    const brk = !cur || cur.words.length >= 2 || (cur.text + ' ' + w.w).length > 18 || /[.,?!;:]$/.test(prev ? prev.w : '') || (prev && prev.line !== w.line);
     if (brk) { cur = { words: [w], text: w.w, s: w.s, e: w.e }; ch.push(cur); } else { cur.words.push(w); cur.text += ' ' + w.w; cur.e = w.e; }
   });
   ch.forEach((c, i) => { const n = ch[i + 1]; c.e = n && n.s - c.e < .5 ? n.s : c.e + .25; });

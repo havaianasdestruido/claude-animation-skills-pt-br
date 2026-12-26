@@ -10,7 +10,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / 'kit'))
 import anim  # noqa: E402
 
-DEFAULTS = {'lines': ['block by block', 'home.']}
+DEFAULTS = {'lines': ['bloco a bloco', 'casa.']}
 
 
 def check(spec):

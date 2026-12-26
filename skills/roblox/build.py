@@ -11,9 +11,9 @@ sys.path.insert(0, str(HERE.parents[1] / 'kit'))
 import anim  # noqa: E402
 
 DEFAULTS = {
-    'lines': ['the floor', 'is', 'LAVA'],
-    'oof': 'oof',
-    'board': ['NO', 'RUNNING'],
+    'lines': ['o chão', 'é', 'LAVA'],
+    'oof': 'ai!',
+    'board': ['PROIBIDO', 'CORRER'],
     'hoodie': '#2f6bff',
     'beanie': '#ffc928',
 }

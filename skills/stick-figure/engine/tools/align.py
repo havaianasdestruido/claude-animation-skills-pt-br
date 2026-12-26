@@ -1,38 +1,29 @@
 # Align one continuous VO take (audio/vo_new.wav) to the script, word by word.
 # Writes audio/words_new.json and audio/warp.json (old-time -> new-time anchors).
-import json, re, difflib, os, shutil, numpy as np, soundfile as sf, sherpa_onnx, glob, sys
+import json, re, difflib, os, shutil, numpy as np, soundfile as sf, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 KIT = os.path.realpath(os.path.join(ROOT, "..", "..", "..", "kit"))  # the voice models live in kit/models
+sys.path.insert(0, KIT)
+import ptbr_asr
 src = sys.argv[1] if len(sys.argv) > 1 else 'audio/vo.wav'
-d = glob.glob(os.path.join(KIT, "models", "sherpa-onnx-nemo-parakeet*"))
-if not d: sys.exit(f"the word-timing model is missing: run  bash {KIT}/setup.sh --voice")
-d = d[0]
-rec = sherpa_onnx.OfflineRecognizer.from_transducer(encoder=f"{d}/encoder.int8.onnx", decoder=f"{d}/decoder.int8.onnx",
-    joiner=f"{d}/joiner.int8.onnx", tokens=f"{d}/tokens.txt", model_type="nemo_transducer")
 a, sr = sf.read(src, dtype='float32')
 if a.ndim > 1: a = a.mean(1)
-if sr != 16000:
-    n = int(len(a) * 16000 / sr); a = np.interp(np.linspace(0, len(a) - 1, n), np.arange(len(a)), a).astype(np.float32); sr = 16000
-s = rec.create_stream(); s.accept_waveform(sr, a); rec.decode_stream(s); r = s.result
-asr = []
-for tok, ts in zip(r.tokens, r.timestamps):
-    if tok.startswith(' ') or tok.startswith('▁') or not asr: asr.append([tok.strip(' ▁'), ts])
-    else: asr[-1][0] += tok
-norm = lambda w: re.sub(r"[^a-z0-9]", "", w.lower())
-lines = json.load(open('script.json'))
+dur = len(a) / sr
+asr = ptbr_asr.recognise_words(src)
+norm = ptbr_asr.norm
+lines = json.load(open('script.json', encoding='utf-8-sig'))
 REPL = json.load(open('captions.json')) if os.path.exists('captions.json') else {}
 script = []
 for li, L in enumerate(lines):
     for k, v in REPL.items(): L = L.replace(k, v)
     for w in L.split(): script.append((w, li))
-# ASR may say "99" / "ninety nine percent"; collapse for matching
+# Match the recognized words to the script (accent-insensitive)
 A = [norm(w[0]) for w in asr]; S = [norm(w) for w, _ in script]
-S2 = ['99' if x == '99' else x for x in S]
-sm = difflib.SequenceMatcher(a=S2, b=A, autojunk=False)
+sm = difflib.SequenceMatcher(a=S, b=A, autojunk=False)
 start = [None] * len(script)
 for blk in sm.get_matching_blocks():
     for k in range(blk.size): start[blk.a + k] = asr[blk.b + k][1]
-# special: '99%' may appear as 'ninety','nine','percent' or '99'
+# interpolate words the recognizer missed
 for i, (w, _) in enumerate(script):
     if start[i] is None:
         # interpolate between neighbours
@@ -41,7 +32,6 @@ for i, (w, _) in enumerate(script):
         if lo is not None and hi is not None: start[i] = start[lo] + (start[hi] - start[lo]) * (i - lo) / (hi - lo)
         elif lo is not None: start[i] = start[lo] + .3
         else: start[i] = 0
-dur = len(a) / sr
 words = []
 for i, (w, li) in enumerate(script):
     e = start[i + 1] if i + 1 < len(script) else dur

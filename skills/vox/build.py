@@ -13,9 +13,9 @@ sys.path.insert(0, str(HERE.parents[1] / 'kit'))
 import anim  # noqa: E402
 
 DEFAULTS = {
-    'title': ['Why planes', 'avoid Tibet'], 'highlight': 'Tibet', 'label': 'avg 14,800 ft',
-    'region': 'TIBET', 'from': 'EUROPE', 'to': 'EAST ASIA', 'accent': '#ffd800', 'line': '#e0261c',
-    'world': json.loads((HERE / 'world.json').read_text()),      # coastlines + relief for paperMap(); the template reads it as SPEC.world
+    'title': ['Por que aviões', 'evitam o Tibete'], 'highlight': 'Tibete', 'label': 'média 4.500 m',
+    'region': 'TIBETE', 'from': 'EUROPA', 'to': 'ÁSIA LESTE', 'accent': '#ffd800', 'line': '#e0261c',
+    'world': json.loads((HERE / 'world.json').read_text()),      # litorais + relevo para paperMap(); o template lê isto como SPEC.world
 }
 
 

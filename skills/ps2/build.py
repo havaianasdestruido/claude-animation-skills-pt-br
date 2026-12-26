@@ -11,8 +11,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / 'kit'))
 import anim  # noqa: E402
 
-DEFAULTS = {'title': 'MISSION PASSED', 'sub': 'home before bingo', 'prompt': 'Press ✕ to drift',
-            'plate': 'NANA', 'car': '#d8c49a', 'cardigan': '#e0568c', 'stars': 5}
+DEFAULTS = {'title': 'MISSÃO CUMPRIDA', 'sub': 'em casa antes do bingo', 'prompt': 'Aperte ✕ para derrapar',
+            'plate': 'VOVÓ', 'car': '#d8c49a', 'cardigan': '#e0568c', 'stars': 5}
 
 
 def check(spec):

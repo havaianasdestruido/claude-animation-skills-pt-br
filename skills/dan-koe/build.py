@@ -10,7 +10,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / 'kit'))
 import anim  # noqa: E402
 
-DEFAULTS = {'lines': ['one choice.', 'then the next.'], 'depth': 9, 'seed': 5, 'light': False}
+DEFAULTS = {'lines': ['uma escolha.', 'depois a próxima.'], 'depth': 9, 'seed': 5, 'light': False}
 
 
 def payoff(spec):

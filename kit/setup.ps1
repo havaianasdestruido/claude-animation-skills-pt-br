@@ -1,6 +1,6 @@
 # Windows version of kit/setup.sh. Safe to run again.
 #   powershell -ExecutionPolicy Bypass -File kit\setup.ps1            # three.js + Playwright Chromium + GSAP
-#   powershell -ExecutionPolicy Bypass -File kit\setup.ps1 -Voice     # also kit\.venv + Kokoro voice + Parakeet word timings (~1 GB)
+#   powershell -ExecutionPolicy Bypass -File kit\setup.ps1 -Voice     # also kit\.venv + PT-BR Kokoro voice + faster-whisper word timings (~600 MB)
 param([switch]$Voice)
 $ErrorActionPreference = 'Stop'
 $KIT = $PSScriptRoot
@@ -52,15 +52,23 @@ if ($Voice) {
   $VPY = "$KIT\.venv\Scripts\python.exe"
   if (-not (Test-Path $VPY)) { Say 'making kit\.venv'; & $pyExe @pyArgs -m venv "$KIT\.venv" }
   & $VPY -m pip install -q --upgrade pip
-  & $VPY -m pip install -q numpy scipy soundfile kokoro-onnx sherpa-onnx
+  & $VPY -m pip install -q numpy scipy soundfile kokoro-onnx faster-whisper "av<19"
   $M = "$KIT\models"; New-Item -ItemType Directory -Force $M | Out-Null
-  Say 'downloading the voice and word-timing models (about 1 GB, once)'
+  Say 'downloading the PT-BR voice (Kokoro) and word-timing model (faster-whisper, ~600 MB once)'
   if (-not (Test-Path "$M\kokoro-v1.0.onnx")) { curl.exe -fL -o "$M\kokoro-v1.0.onnx" https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx }
   if (-not (Test-Path "$M\voices-v1.0.bin"))  { curl.exe -fL -o "$M\voices-v1.0.bin"  https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin }
-  if (-not (Get-ChildItem $M -Directory -Filter 'sherpa-onnx-nemo-parakeet*' -ErrorAction SilentlyContinue)) {
-    curl.exe -fL -o "$M\p.tar.bz2" https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8.tar.bz2
-    & $VPY -c "import tarfile,sys; tarfile.open(sys.argv[1]).extractall(sys.argv[2])" "$M\p.tar.bz2" $M
-    Remove-Item "$M\p.tar.bz2"
-  }
+  # Warm up the multilingual PT-BR word-timing model (default: base; override with ASR_MODEL)
+  if (-not $env:ASR_MODEL) { $env:ASR_MODEL = 'base' }
+  if (-not $env:ASR_LANG) { $env:ASR_LANG = 'pt' }
+  if (-not $env:ASR_COMPUTE_TYPE) { $env:ASR_COMPUTE_TYPE = 'int8' }
+  @"
+import os, sys, wave
+sys.path.insert(0, sys.argv[1]); import ptbr_asr
+w = os.path.join(sys.argv[1], 'silence.wav')
+with wave.open(w, 'wb') as f:
+    f.setnchannels(1); f.setsampwidth(2); f.setframerate(16000); f.writeframes(b'\0' * 16000)
+ptbr_asr.recognise_words(w)
+os.remove(w)
+"@ | & $VPY - $M 2>$null | Out-Null
 }
 Say 'ready'

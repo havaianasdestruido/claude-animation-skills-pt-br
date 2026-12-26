@@ -10,14 +10,16 @@ def toNew(x):
     for i in range(len(A) - 1):
         if x <= A[i + 1][0]: k = (x - A[i][0]) / (A[i + 1][0] - A[i][0]); return A[i][1] + k * (A[i + 1][1] - A[i][1])
     return x - A[-1][0] + A[-1][1]
-DUR = (WARP['new_end'] + 0.6 if WARP else 37.4) + 0.6
+# Cues below are authored against the original 37.4 s reference; scale to the PT-BR take
+SCALE = (WARP['new_end'] + 0.6) / 37.4 if WARP else 1.0
+DUR = (WARP['new_end'] + 0.6 if WARP else 43.4) + 0.6
 N = int(DUR * SR)
 rng = np.random.default_rng(3)
 def T(n): return np.arange(n) / SR
 def env(n, a=.005, d=.2, curve=4):
     t = T(n); e = np.minimum(1, t / max(a, 1e-4)) * np.exp(-np.maximum(0, t - a) * curve / max(d, 1e-4)); return e
 def place(buf, x, at, g=1.0):
-    i = int(toNew(at) * SR); j = min(len(buf), i + len(x))
+    i = int(toNew(at * SCALE) * SR); j = min(len(buf), i + len(x))
     if i < 0 or i >= len(buf): return
     buf[i:j] += x[:j - i] * g
 def bp(x, lo, hi, order=2):

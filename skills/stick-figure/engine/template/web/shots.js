@@ -24,7 +24,7 @@ function caribbeanHeat(ctx, a) { if (a <= 0) return; ctx.save(); ctx.setTransfor
 
 const SHOTS = [];
 // A — hook: patch lifted, eye is fine
-SHOTS.push({ start: 0, end: 3.8, tr: 'whip', draw(ctx, lt, t) {
+SHOTS.push({ start: 0, end: 4.794, tr: 'whip', draw(ctx, lt, t) {
   const hh = handheld(t, 3);
   const cam = { x: 540 + hh[0], y: 900 + hh[1] - lt * 10, z: 1 + lt * .035, r: Math.sin(t * .5) * .006 };
   ctx.save(); ctx.filter = 'blur(5px)'; deckBG(ctx, t, cam, { sun: [900, 160, 70], sunPow: .7 });
@@ -47,7 +47,7 @@ SHOTS.push({ start: 0, end: 3.8, tr: 'whip', draw(ctx, lt, t) {
   sparkle(ctx, 540 - .072 * 1500 + 70, 2050 - .77 * 1500 - 60, 70 * sa, sa);
 } });
 // B — wide seascape: boarding under the sun
-SHOTS.push({ start: 3.8, end: 5.45, tr: 'whip', draw(ctx, lt, t) {
+SHOTS.push({ start: 4.794, end: 6.876, tr: 'whip', draw(ctx, lt, t) {
   const hh = handheld(t, 3);
   const cam = { x: 540 + hh[0] + lt * 25, y: 820 + hh[1], z: 1.0 + lt * .06, r: 0 };
   applyCam(ctx, cam, .08); drawSky(ctx, '#4aaeea', '#fbe9c4', -300, 950);
@@ -69,7 +69,7 @@ SHOTS.push({ start: 3.8, end: 5.45, tr: 'whip', draw(ctx, lt, t) {
   caribbeanHeat(ctx, .35);
 } });
 // C — swing onto the deck, squint at the sun
-SHOTS.push({ start: 5.45, end: 8.2, tr: 'whip', draw(ctx, lt, t) {
+SHOTS.push({ start: 6.876, end: 10.346, tr: 'whip', draw(ctx, lt, t) {
   const land = .82;
   const p = clamp(lt / land);
   const bx = kf(lt, [[0, -260], [land, 600]], x => x), by = kf(lt, [[0, 900], [land * .55, 1180, easeOut], [land, 1640, easeIn]], x => x);
@@ -118,7 +118,7 @@ function hatchFall(ctx, ch, x0, y0, jumpT, lt, hatch, extra) {
   if (y - 800 < hatch.front + 40) drawStick(ctx, C(ch, Object.assign({ x, y, legs, arms, lean, shadow: !inHole }, extra)));
   ctx.restore();
 }
-SHOTS.push({ start: 8.2, end: 10.6, tr: 'cut', draw(ctx, lt, t) {
+SHOTS.push({ start: 10.346, end: 13.374, tr: 'cut', draw(ctx, lt, t) {
   const hh = handheld(t, 4);
   const cam = { x: 540 + hh[0], y: 1150 + hh[1], z: kf(lt, [[0, 1.0], [2.4, 1.1]]), r: .0 };
   deckBG(ctx, t, cam, { sun: [880, 160, 70], back: 860, wallH: 130, horizon: 640 });
@@ -141,7 +141,7 @@ SHOTS.push({ start: 8.2, end: 10.6, tr: 'cut', draw(ctx, lt, t) {
   if (lt > .25 && lt < .8) { text(ctx, '!', 230, 920, 120, '#ffe14d', INK, 14, 'Poppins', 700); text(ctx, '!', 860, 880, 120, '#ffe14d', INK, 14, 'Poppins', 700); }
 } });
 // E — you jump in after them
-SHOTS.push({ start: 10.6, end: 12.45, tr: 'cut', draw(ctx, lt, t) {
+SHOTS.push({ start: 13.374, end: 15.709, tr: 'cut', draw(ctx, lt, t) {
   const hh = handheld(t, 4);
   const cam = { x: 540 + hh[0], y: 1250 + hh[1] + kf(lt, [[.4, 0], [1.4, 120]]), z: kf(lt, [[0, 1.15], [1.85, 1.35]]), r: 0 };
   deckBG(ctx, t, cam, { sun: [880, 160, 70], back: 860, wallH: 130, horizon: 640 });
@@ -154,7 +154,7 @@ SHOTS.push({ start: 10.6, end: 12.45, tr: 'cut', draw(ctx, lt, t) {
   if (lt > jt + .55) { const a = clamp((lt - jt - .55) * 3) * clamp((1.85 - lt) * 4); puff(ctx, 540, 1400, 90, t, '#e7d6bc', 9, a * .9); }
 } });
 // F — black: only his eyes
-SHOTS.push({ start: 12.45, end: 13.9, tr: 'whip', draw(ctx, lt, t) {
+SHOTS.push({ start: 15.709, end: 17.538, tr: 'whip', draw(ctx, lt, t) {
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#050407'; ctx.fillRect(0, 0, W, H);
   const hh = handheld(t, 3);
   const cam = { x: 540 + hh[0], y: 960 + hh[1], z: 1 + lt * .06, r: 0 };
@@ -165,7 +165,7 @@ SHOTS.push({ start: 12.45, end: 13.9, tr: 'whip', draw(ctx, lt, t) {
   const sa = clamp((lt - .5) * 3); sweat(ctx, 540 + 330, 760 + (lt - .5) * 50, 50, sa * .9);
 } });
 // G — explainer: pupil + 25 minutes
-SHOTS.push({ start: 13.9, end: 18.45, tr: 'cut', draw(ctx, lt, t) {
+SHOTS.push({ start: 17.538, end: 23.279, tr: 'cut', draw(ctx, lt, t) {
   const dark = kf(lt, [[1.45, 0], [2.0, 1]]);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   const g = ctx.createRadialGradient(540, 900, 50, 540, 900, 1300);
@@ -224,7 +224,7 @@ SHOTS.push({ start: 13.9, end: 18.45, tr: 'cut', draw(ctx, lt, t) {
   }
 } });
 // H — smacked in the dark
-SHOTS.push({ start: 18.45, end: 21.65, tr: 'whip', draw(ctx, lt, t) {
+SHOTS.push({ start: 23.279, end: 27.317, tr: 'whip', draw(ctx, lt, t) {
   const hit1 = 1.36, hit2 = 2.5;
   const sh1 = Math.max(0, 1 - (lt - hit1) * 4) * (lt > hit1 ? 1 : 0), sh2 = Math.max(0, 1 - (lt - hit2) * 4) * (lt > hit2 ? 1 : 0);
   const hk = shake(t * 3, 30 * (sh1 + sh2), 3);
@@ -254,7 +254,7 @@ SHOTS.push({ start: 18.45, end: 21.65, tr: 'whip', draw(ctx, lt, t) {
   if (flash > 0) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = `rgba(255,240,200,${flash * .35})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
 } });
 // I — buddy drops in, flips the patch
-SHOTS.push({ start: 21.65, end: 25.1, tr: 'cut', draw(ctx, lt, t) {
+SHOTS.push({ start: 27.317, end: 31.67, tr: 'cut', draw(ctx, lt, t) {
   const land = .55;
   const hh = handheld(t, 3);
   const flipT = 1.92;
@@ -280,7 +280,7 @@ SHOTS.push({ start: 21.65, end: 25.1, tr: 'cut', draw(ctx, lt, t) {
   
 } });
 // J — he can see everything
-SHOTS.push({ start: 25.1, end: 28.95, tr: 'whip', draw(ctx, lt, t) {
+SHOTS.push({ start: 31.67, end: 36.527, tr: 'whip', draw(ctx, lt, t) {
   const hh = handheld(t, 3);
   const cam = { x: 540 + hh[0] + lt * 8, y: 1000 + hh[1], z: kf(lt, [[0, 1.08], [3.85, 1.0]]), r: 0 };
   applyCam(ctx, cam, 1);
@@ -312,7 +312,7 @@ SHOTS.push({ start: 25.1, end: 28.95, tr: 'whip', draw(ctx, lt, t) {
   ctx.restore();
 } });
 // K — tested: plausible stamp
-SHOTS.push({ start: 28.95, end: 32.25, tr: 'whip', draw(ctx, lt, t) {
+SHOTS.push({ start: 36.527, end: 40.691, tr: 'whip', draw(ctx, lt, t) {
   const st = 2.6; const k = lt - st;
   const sh = k > 0 ? Math.max(0, 1 - k * 3.5) : 0; const hk = shake(t * 3, 26 * sh, 3);
   const hh = handheld(t, 3);
@@ -364,7 +364,7 @@ SHOTS.push({ start: 28.95, end: 32.25, tr: 'whip', draw(ctx, lt, t) {
   if (k > 0 && k < .6) { const a = 1 - k / .6; puff(ctx, 140, 1000, 90 + k * 160, t, '#f2e6cc', 21, a); puff(ctx, 980, 700, 80 + k * 160, t, '#f2e6cc', 22, a); }
 } });
 // L — finale: only one who could see
-SHOTS.push({ start: 32.25, end: 37.4, tr: 'cut', draw(ctx, lt, t) {
+SHOTS.push({ start: 40.691, end: 47.189, tr: 'cut', draw(ctx, lt, t) {
   const hh = handheld(t, 3);
   const cam = { x: 540 + hh[0], y: kf(lt, [[0, 1000], [2.4, 1170]]) + hh[1], z: kf(lt, [[0, 1.6], [2.4, 1.0], [5.2, 1.05]]), r: 0 };
   applyCam(ctx, cam, 1);

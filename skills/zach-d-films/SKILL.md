@@ -1,80 +1,82 @@
 ---
 name: zach-d-films
-description: Makes a 3D cartoon "what if" explainer short (9:16) in the style of Zack D. Films-type videos, entirely in code with three.js. Procedural cartoon people, props and effects, a blue studio sky, slow-motion impacts, a red force-ripple overlay, quick whip cuts and 1 to 3 word captions timed to the voiceover. Use when the user runs /zach-d-films or asks for a 3D cartoon explainer, a "could X stop Y" or "what if" short with characters and props.
+description: Cria um curto de explainer 3D em desenho animado no estilo "e se...?" (9:16), no espírito dos vídeos de Zack D. Films, inteiramente por código com three.js. Pessoas, adereços e efeitos procedurais, céu azul de estúdio, impactos em câmera lenta, uma onda de força vermelha, cortes rápidos e legendas de 1 a 3 palavras sincronizadas com a narração. Use quando o usuário executar /zach-d-films ou pedir um explainer 3D em desenho animado, um curto do tipo "isso poderia parar aquilo?" ou um "e se..." com personagens e adereços.
 ---
 
 # /zach-d-films
 
 ```
 ┌──────────────────────┐
-│      blue sky        │  procedural 3D people and props, soft shadows
-│    ◕‿◕   ⛨           │  depth of field, bloom, light grain
-│   /▓▓▓\  ⟶  •        │  slow-motion impacts, sparks, a red force ripple
+│      blue sky        │  pessoas e adereços 3D procedurais, sombras suaves
+│    ◕‿◕   ⛨           │  profundidade de campo, bloom, grão leve
+│   /▓▓▓\  ⟶  •        │  impactos em câmera lenta, faíscas, onda de força vermelha
 │     ▓▓               │
-│     arrows           │  1-3 word captions, white bold, lower third
+│     arrows           │  legendas de 1-3 palavras, brancas e negrito, no terço inferior
 └──────────────────────┘
 ```
 
-A worked example comes with it: `engine/` is a finished 29.5 s short, "Could ancient armour stop a bullet?" (9 shots: a gun shot, a slow-motion bullet flattening on a vest, a sword on chain mail, a mace on plate with a red ripple, an archer, an arrow and a scream, a bullet through two stands). It ships without its voiceover, so you bring a voice. Not affiliated with Zack D. Films; "the style" means the format: a question, a misconception, a "But" twist, building examples and a payoff.
+Acompanha um exemplo pronto: `engine/` é um curto finalizado de 29,5 s, "Could ancient armour stop a bullet?" (9 planos: tiro, bala achatando em câmera lenta contra um colete, espada em cota de malha, maça em armadura de placas com onda vermelha, arqueiro, flecha e grito, bala atravessando dois suportes). Ele vem sem narração, então você traz a sua. Sem vínculo com Zack D. Films; "o estilo" significa o formato: uma pergunta, uma ideia equivocada, uma virada no "Mas", exemplos que se acumulam e uma conclusão.
 
-## First use
-This skill's folder is the "Base directory" Claude Code shows when it loads it.
+## Primeiro uso
+A pasta deste skill é o "Base directory" que o Claude Code mostra ao carregá-lo.
 ```bash
 SKILL_DIR="<base directory of this skill>"
 KIT=$(python3 -c 'import os,sys;print(os.path.realpath(os.path.join(sys.argv[1],"..","..","kit")))' "$SKILL_DIR")
 [ -d "$KIT/node_modules/playwright" ] || bash "$KIT/setup.sh"
-[ -x "$KIT/.venv/bin/python" ] && [ -d "$KIT/models" ] || bash "$KIT/setup.sh" --voice   # word timings + free voice, ~1 GB once
+[ -x "$KIT/.venv/bin/python" ] && [ -d "$KIT/models" ] || bash "$KIT/setup.sh" --voice   # tempos de palavras + voz gratuita, ~600 MB uma vez
 PY="$KIT/.venv/bin/python"
 ```
-Needs ffmpeg, Node and Python 3.9+. It renders with WebGL in headless Chrome: about 0.2 to 0.5 s a frame on a Mac, a few minutes for a short. On a machine without a usable GPU, set `GL=swiftshader` (much slower).
+Precisa de ffmpeg, Node e Python 3.9+; para a voz e o alinhamento, Python 3.10 a 3.13. No macOS/Linux, `./install.sh --voice` baixa os modelos de voz e alinhamento (cerca de 600 MB, uma única vez); se o `python3` nativo do macOS for 3.9, instale `brew install python@3.12`. Renderiza com WebGL no Chrome headless: cerca de 0,2 a 0,5 s por frame num Mac, alguns minutos por curto. Em máquinas sem GPU aproveitável, defina `GL=swiftshader` (muito mais lento).
 
-### On Windows
-`python3` is often the Microsoft Store stub and the venv lives in `Scripts\`, so use this instead (PowerShell):
+### No Windows
+`python3` costuma ser o atalho da Microsoft Store, e o venv fica em `Scripts\`. Use então (PowerShell):
 ```powershell
 $KIT = (Resolve-Path "$SKILL_DIR\..\..\kit").Path
 if (-not (Test-Path "$KIT\node_modules\playwright")) { powershell -ExecutionPolicy Bypass -File "$KIT\setup.ps1" }
 if (-not (Test-Path "$KIT\.venv\Scripts\python.exe") -or -not (Test-Path "$KIT\models")) { powershell -ExecutionPolicy Bypass -File "$KIT\setup.ps1" -Voice }
 $PY = "$KIT\.venv\Scripts\python.exe"
 ```
-In the steps below: use `python` (or `py`) where it says `python3`; for step 2 use
+Se preferir começar pela pasta `kit` do repositório, rode `powershell -ExecutionPolicy Bypass -File .\kit\setup.ps1 -Voice`: o script instala o ffmpeg automaticamente com winget se ele estiver faltando; sem winget, instale o ffmpeg e o Python 3.10 a 3.13 manualmente (além do Node.js 18+).
+
+Nos passos abaixo, use `python` (ou `py`) onde estiver escrito `python3`; para o passo 2, use
 `Copy-Item -Recurse "$SKILL_DIR\engine" <project>; New-Item -ItemType Junction -Path <project>\node_modules -Target "$KIT\node_modules"`
-(a junction needs no admin rights, unlike `ln -s`). Everything else (`node render.mjs`, `ffmpeg`) runs unchanged.
+(um junction não pede direitos de administrador, ao contrário de `ln -s`). Todo o resto (`node render.mjs`, `ffmpeg`) roda sem alteração. No passo 4, no Windows, use `"$PY" captions.py audio/vo.words.json` no lugar de `python3 captions.py audio/vo.words.json`.
 
-## The engine
-| File | What |
+## A engine
+| Arquivo | O que faz |
 |---|---|
-| `src/shots.js` | **The edit.** `CAPTIONS` (`[start, text, end?]`), `FADES` (dips to black), `DURATION`, one function per shot and the `SHOTS` list (`{start, end, build}`). A shot's `build({makeStage})` returns `{scene, camera, update(t)}`; `update` gets time inside the shot and may return `{dof, bloom, exposure}`. |
-| `src/human.js` | `makeHuman(outfit)`: a poseable cartoon person (`'vest'`, `'chainmail'`, `'plate'`, `'knight'`, `'archer'`). `setPose({joint: [x, y, z]})` for `pelvis spine chest neck head lSh lEl lWr rSh rEl rWr lHip lKn lAn rHip rKn rAn` (+ `drop`), `setMouth(0..1)`, `lerpPose(a, b, t)`, `standArmor(kind)`. |
-| `src/props.js` | `pistol`, `gunArm`, `bullet` (with a flatten morph), `sword`, `shield`, `mace`, `arrow`, `bow`, `stand`, `glowSprite`, `sparks`, `streak`, `rippleOverlay` (the red force ripple). |
-| `src/anim.js` | `kf` keyframes, easings, `range`, `cam(fov)`, `place(camera, pos, look)`, `shake`, `ikArm` (2-bone arm IK so hands can grab things). |
-| `src/textures.js`, `src/materials.js` | Canvas-made steel scratches, chain-mail rings, wood, fabric, skin, and the materials built on them. |
-| `src/main.js` | Renderer, sky, lighting, depth of field, bloom, grade, and `window.renderAt(t)`. |
+| `src/shots.js` | **A edição.** `CAPTIONS` (`[start, text, end?]`), `FADES` (escurecimentos até o preto), `DURATION`, uma função por plano e a lista `SHOTS` (`{start, end, build}`). O `build({makeStage})` de um plano retorna `{scene, camera, update(t)}`; `update` recebe o tempo dentro do plano e pode retornar `{dof, bloom, exposure}`. |
+| `src/human.js` | `makeHuman(outfit)`: uma pessoa cartoon articulada (`'vest'`, `'chainmail'`, `'plate'`, `'knight'`, `'archer'`). `setPose({joint: [x, y, z]})` para `pelvis spine chest neck head lSh lEl lWr rSh rEl rWr lHip lKn lAn rHip rKn rAn` (+ `drop`), `setMouth(0..1)`, `lerpPose(a, b, t)`, `standArmor(kind)`. |
+| `src/props.js` | `pistol`, `gunArm`, `bullet` (com morph de achatamento), `sword`, `shield`, `mace`, `arrow`, `bow`, `stand`, `glowSprite`, `sparks`, `streak`, `rippleOverlay` (a onda de força vermelha). |
+| `src/anim.js` | keyframes `kf`, easings, `range`, `cam(fov)`, `place(camera, pos, look)`, `shake`, `ikArm` (IK de braço com 2 ossos para as mãos agarrarem objetos). |
+| `src/textures.js`, `src/materials.js` | Riscos de aço, anéis de cota de malha, madeira, tecido e pele feitos em canvas, e os materiais construídos sobre eles. |
+| `src/main.js` | Renderizador, céu, iluminação, profundidade de campo, bloom, correção de cor e `window.renderAt(t)`. |
 
-## Steps
-1. **Script.** Use the user's script, or draft one in the format: "If you…" hook, "some people think…", a "But" twist, examples that build, the mechanism, a payoff that answers the hook. About 2.5 words a second (70 to 90 words for 30 s). Check the facts.
-2. **Project.** Copy the engine to a new folder (`<project>` must not exist yet) and link the shared packages:
+## Passos
+1. **Roteiro.** Use o roteiro do usuário ou crie um no formato: gancho "Se você...", "algumas pessoas acham...", virada no "Mas", exemplos que se acumulam, o mecanismo e uma conclusão que responde ao gancho. Cerca de 2,5 palavras por segundo (70 a 90 palavras para 30 s). Confira os fatos.
+2. **Projeto.** Copie a engine para uma pasta nova (`<project>` ainda não pode existir) e linque os pacotes compartilhados:
    ```bash
    cp -R "$SKILL_DIR/engine" <project> && ln -s "$KIT/node_modules" <project>/node_modules
    ```
-   Write the script into `<project>/script.json` as a list of sentences.
-3. **Voice.** Best is the user's own recording; convert it with `ffmpeg -i <take> -ac 1 -ar 44100 <project>/audio/vo.wav`. Otherwise, from the project, the free Kokoro voice: `"$PY" "$SKILL_DIR/../stick-figure/engine/tools/tts_kokoro.py" [voice] [speed]` (defaults `am_michael 1.12`; also `af_heart`, `am_adam`, `bm_george`) writes `audio/vo_kokoro.wav`; copy it to `audio/vo.wav`. For the browser preview only, also save it as `audio.m4a` (`main.js` plays that file).
-4. **Captions.** `"$PY" "$KIT/words.py" audio/vo.wav script.json` writes `audio/vo.words.json` (the voiceover's name with `.words.json`). Then `python3 captions.py audio/vo.words.json` prints `CAPTIONS` and `DURATION` to paste over the ones in `src/shots.js`. Set `FADES` around your "But" cut (the example dips at 6.2 s), or `[]`.
-5. **Shots.** Plan a shot every 2 to 4 s (8 to 10 for 30 s, 3 for 10 s), cutting on caption beats, the mechanism shot longest. Write one function per shot by copying the closest example, change the props, poses and camera, and list them in `SHOTS` with start and end times (delete the example functions you don't use).
-   - `update(t)` must depend only on `t`: a render can start in the middle of a shot. Example shot 7 keeps state between frames and needs a workaround, so don't copy that pattern.
-   - Useful helpers inside `shots.js`: `standPose`, `STAND`, `handsOnHips`, `surfaceHit` (where a projectile meets a mesh). In `props.js`: `box`, `shadow`. `rippleOverlay` needs one mesh to sit on; for a target made of parts, give it an invisible disc (with shadows off).
-   - New props go in `props.js` as small functions that return a `THREE.Group`. `sparks` are glowing points, so splinters or dust need their own meshes.
-   - At 9:16 the frame is narrow (about 19° wide at fov 34). To keep a projectile in frame, ride behind it.
-   - Keep faces and key props out of the caption band (y about 950 to 1030 of 1280) and away from the frame edges.
-6. **Stills.** From the project: `node render.mjs stills 1.5,6.8,14 stills`. Look at every shot before a full render.
-7. **Render.** `node render.mjs video silent.mp4 30` (about 0.2 to 0.5 s a frame), then add the voice, level it and scale to 1080x1920:
+   Escreva o roteiro em `<project>/script.json` como uma lista de frases. Para a voz padrão em PT-BR, escreva em português; acentos são aceitos.
+3. **Voz.** O melhor é a gravação do próprio usuário; converta com `ffmpeg -i <take> -ac 1 -ar 44100 <project>/audio/vo.wav`. Caso contrário, a partir da pasta do projeto, use a voz gratuita do Kokoro: `"$PY" "$SKILL_DIR/../stick-figure/engine/tools/tts_kokoro.py" [voice] [speed] [lang]` (padrão `pf_dora 1.0 pt-br`; outras vozes em PT-BR no kokoro v1.0: `pm_alex`, `pm_santa`; em inglês: `tts_kokoro.py am_michael 1.12 en-us`, também `af_heart`, `am_adam`, `bm_george`). O padrão também pode ser alterado por `KOKORO_VOICE`, `KOKORO_SPEED` e `KOKORO_LANG`. Isso grava `audio/vo_kokoro.wav`; copie para `audio/vo.wav`. Só para a prévia no navegador, salve também como `audio.m4a` (`main.js` reproduz esse arquivo).
+4. **Legendas.** `"$PY" "$KIT/words.py" audio/vo.wav script.json` grava `audio/vo.words.json` (o nome da narração com `.words.json`). Depois `python3 captions.py audio/vo.words.json` imprime `CAPTIONS` e `DURATION` para colar por cima dos valores em `src/shots.js`. O alinhamento usa `faster-whisper` multilíngue via `kit/ptbr_asr.py` (`language="pt"`, `word_timestamps=True`), com `ASR_MODEL` (`base`), `ASR_LANG` (`pt`) e `ASR_COMPUTE_TYPE` (`int8`); `kit/words.py` aceita texto acentuado em UTF-8. Defina `FADES` em torno do corte do "Mas" (no exemplo, escurece em 6,2 s), ou use `[]`.
+5. **Planos.** Planeje um plano a cada 2 a 4 s (8 a 10 para 30 s, 3 para 10 s), cortando nos tempos das legendas, com o plano do mecanismo mais longo. Escreva uma função por plano copiando o exemplo mais próximo, troque adereços, poses e câmera, e liste-os em `SHOTS` com início e fim (apague as funções de exemplo que não usar).
+   - `update(t)` deve depender só de `t`: uma renderização pode começar no meio de um plano. O plano 7 do exemplo guarda estado entre frames e precisa de gambiarra, então não copie esse padrão.
+   - Auxiliares úteis em `shots.js`: `standPose`, `STAND`, `handsOnHips`, `surfaceHit` (onde um projétil encontra uma malha). Em `props.js`: `box`, `shadow`. `rippleOverlay` precisa de uma malha para apoiar; para alvos feitos de várias partes, dê a eles um disco invisível (com sombras desligadas).
+   - Novos adereços entram em `props.js` como funções pequenas que retornam um `THREE.Group`. `sparks` são pontos luminosos, então lascas ou poeira precisam de malhas próprias.
+   - Em 9:16 o quadro é estreito (cerca de 19° de largura com fov 34). Para manter um projétil em tela, acompanhe-o por trás.
+   - Mantenha rostos e adereços-chave fora da faixa das legendas (y cerca de 950 a 1030 de 1280) e longe das bordas do quadro.
+6. **Stills.** A partir do projeto: `node render.mjs stills 1.5,6.8,14 stills`. Olhe todos os planos antes de renderizar tudo.
+7. **Render.** `node render.mjs video silent.mp4 30` (cerca de 0,2 a 0,5 s por frame), depois adicione a voz, normalize o volume e escale para 1080x1920:
    ```bash
    ffmpeg -i silent.mp4 -i audio/vo.wav -map 0:v -map 1:a -vf scale=1080:1920:flags=lanczos -c:v libx264 -crf 17 -pix_fmt yuv420p -af "apad,loudnorm=I=-14:TP=-1.5" -c:a aac -b:a 192k -shortest <name>.mp4
    ```
-8. **Hand over** the mp4 path.
+8. **Entrega.** Passe o caminho do mp4.
 
-For a live preview, serve the project (`python3 -m http.server 8000`) and open `index.html` (click to play with `audio.m4a`), or `index.html?t=14.5` for one frame.
+Para prévia ao vivo, sirva a pasta do projeto (`python3 -m http.server 8000`) e abra `index.html` (clique para tocar com `audio.m4a`), ou `index.html?t=14.5` para ver um único frame.
 
-## Style
-- Bright blue studio sky, soft daylight, metal that reads as metal. Cartoon people are simple shapes with big expressive faces; keep them in proportion with the props.
-- Slow motion on the impact, a short camera shake, sparks, bloom on hot things. The red ripple shows force spreading.
-- Quick cuts on caption beats; one dip to black on the "But" turn. Captions are white, bold, 1 to 3 words.
+## Estilo
+- Céu azul claro de estúdio, luz suave de dia, metal que parece metal. As pessoas cartoon são formas simples com rostos grandes e expressivos; mantenha a proporção com os adereços.
+- Câmera lenta no impacto, breve tremor de câmera, faíscas, bloom nos pontos quentes. A onda vermelha mostra a força se propagando.
+- Cortes rápidos nos tempos das legendas; um único escurecimento até o preto na virada do "Mas". Legendas brancas, em negrito, de 1 a 3 palavras.

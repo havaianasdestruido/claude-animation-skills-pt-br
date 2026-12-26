@@ -1,16 +1,16 @@
 ---
 name: zach-3d-films
-description: Makes a 3D cartoon "what if" explainer short (9:16) entirely in code with three.js, in the style of Zack D. Films-type videos. The same skill as /zach-d-films under the name used in the reel. Procedural cartoon people, props and effects, slow-motion impacts, a red force ripple and 1 to 3 word captions timed to the voiceover. Use when the user runs /zach-3d-films or asks for a 3D cartoon explainer or a "could X stop Y" short.
+description: Cria um curto de explainer 3D em desenho animado no estilo "e se...?" (9:16), inteiramente por código com three.js, no espírito dos vídeos de Zack D. Films. É o mesmo skill que /zach-d-films, sob o nome usado no reel. Pessoas, adereços e efeitos procedurais, impactos em câmera lenta, uma onda de força vermelha e legendas de 1 a 3 palavras sincronizadas com a narração. Use quando o usuário executar /zach-3d-films ou pedir um explainer 3D em desenho animado ou um curto do tipo "isso poderia parar aquilo?".
 ---
 
 # /zach-3d-films
 
-This is `/zach-d-films` under another name: the same engine, the same worked example (the armour short, where the arrow hits the plate and his jaw drops) and the same steps.
+Este é o `/zach-d-films` sob outro nome: mesma engine, mesmo exemplo pronto (o curto da armadura, em que a flecha acerta a placa e o queixo do cara cai) e mesmos passos. Por isso, herda também a voz padrão em PT-BR (Kokoro `pf_dora`, `lang="pt-br"`, velocidade `1.0`) e o alinhamento de palavras com `faster-whisper` (`language="pt"`).
 
-1. Point at the real skill folder:
+1. Aponte para a pasta real do skill:
    ```bash
    SKILL_DIR=$(python3 -c 'import os,sys;print(os.path.realpath(os.path.join(sys.argv[1],"..","zach-d-films")))' "<base directory of this skill>")
    ```
-2. Read `$SKILL_DIR/SKILL.md` and follow it exactly, with that `SKILL_DIR`.
+2. Leia `$SKILL_DIR/SKILL.md` e siga-o exatamente, usando esse `SKILL_DIR`.
 
-If `$SKILL_DIR/SKILL.md` is missing, the repo was copied without `skills/zach-d-films`. Install the whole repo (see its README).
+Se `$SKILL_DIR/SKILL.md` não existir, o repositório foi copiado sem `skills/zach-d-films`. Instale o repositório inteiro (veja o README dele).

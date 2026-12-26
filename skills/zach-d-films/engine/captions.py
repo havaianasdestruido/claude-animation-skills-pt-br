@@ -8,10 +8,10 @@ import re
 import sys
 
 
-SMALL = {'a', 'an', 'the', 'at', 'to', 'of', 'in', 'on', 'and', 'or', 'but', 'for', 'with', 'by', 'it', 'is', 'like', 'as', 'so'}
+SMALL = {'a', 'o', 'os', 'as', 'um', 'uma', 'uns', 'umas', 'de', 'do', 'da', 'dos', 'das', 'em', 'no', 'na', 'nos', 'nas', 'para', 'por', 'com', 'sem', 'e', 'ou', 'mas', 'se', 'que', 'ao', 'aos', 'à', 'às', 'é', 'são', 'era', 'foi', 'como', 'mais', 'muito', 'seu', 'sua', 'meu', 'minha', 'esse', 'essa', 'isso', 'aquilo'}
 
 
-def chunks(words, maxw=3, maxc=18):
+def chunks(words, maxw=3, maxc=22):
     out, cur = [], []
     for i, w in enumerate(words):
         cur.append(w)
@@ -29,7 +29,7 @@ def chunks(words, maxw=3, maxc=18):
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
-    words = json.load(open(sys.argv[1]))
+    words = json.load(open(sys.argv[1], encoding='utf-8-sig'))
     print('export const CAPTIONS = [')
     groups = chunks(words)
     for i, g in enumerate(groups):

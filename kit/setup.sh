@@ -2,7 +2,7 @@
 # One-time setup for the animation skills: checks ffmpeg and Node, installs three.js + Playwright into kit/node_modules,
 # fetches GSAP and warms up HyperFrames. Safe to run again.
 #   bash kit/setup.sh            # enough for every quick skill and the two engines' pictures
-#   bash kit/setup.sh --voice    # also makes kit/.venv with the free voice (Kokoro) and word timings (Parakeet), ~1 GB of models
+#   bash kit/setup.sh --voice    # also makes kit/.venv with the PT-BR voice (Kokoro) and word timings (faster-whisper), ~600 MB of models
 # Set ANIM_IPV4=1 to force IPv4 downloads (it is switched on by itself when IPv6 turns out to stall).
 set -euo pipefail
 KIT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -112,18 +112,23 @@ if [ "${1:-}" = "--voice" ] || [ "${1:-}" = "--stick" ]; then
     "$VPY" -m venv "$KIT/.venv"
   fi
   "$KIT/.venv/bin/python" -m pip install -q --timeout 30 --retries 5 --upgrade pip
-  "$KIT/.venv/bin/python" -m pip install -q --timeout 30 --retries 5 numpy scipy soundfile kokoro-onnx sherpa-onnx
+  "$KIT/.venv/bin/python" -m pip install -q --timeout 30 --retries 5 numpy scipy soundfile kokoro-onnx faster-whisper 'av<19'
   M="$KIT/models"
   mkdir -p "$M"
-  say "downloading the voice and word-timing models (about 1 GB, once)"
+  say "downloading the PT-BR voice (Kokoro) and word-timing model (faster-whisper, ~600 MB once)"
   K=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
   [ -s "$M/kokoro-v1.0.onnx" ] || fetch "$M/kokoro-v1.0.onnx" "$K/kokoro-v1.0.onnx"
   [ -s "$M/voices-v1.0.bin" ] || fetch "$M/voices-v1.0.bin" "$K/voices-v1.0.bin"
-  P=sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8
-  if [ ! -s "$M/$P/tokens.txt" ]; then
-    fetch "$TMP/p.tar.bz2" "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/$P.tar.bz2"
-    rm -rf "$TMP/p" && mkdir "$TMP/p" && tar xjf "$TMP/p.tar.bz2" -C "$TMP/p"
-    rm -rf "${M:?}/$P" && mv "$TMP/p/$P" "$M/$P"
-  fi
+  # Warm up the multilingual PT-BR word-timing model (default: base; override with ASR_MODEL)
+  ASR_MODEL="${ASR_MODEL:-base}" ASR_LANG="${ASR_LANG:-pt}" ASR_COMPUTE_TYPE="${ASR_COMPUTE_TYPE:-int8}" \
+  "$KIT/.venv/bin/python" -c '
+import os, sys, wave
+sys.path.insert(0, sys.argv[1]); import ptbr_asr
+w = os.path.join(sys.argv[1], "silence.wav")
+with wave.open(w, "wb") as f:
+    f.setnchannels(1); f.setsampwidth(2); f.setframerate(16000); f.writeframes(b"\0" * 16000)
+ptbr_asr.recognise_words(w)
+os.remove(w)
+' "$KIT" >/dev/null 2>&1 || echo "  word-timing model will download on first use"
 fi
 say "ready"

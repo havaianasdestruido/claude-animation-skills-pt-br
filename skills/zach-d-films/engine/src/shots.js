@@ -8,14 +8,14 @@ export const DURATION = 29.49;
 
 // [start, text, end?]
 export const CAPTIONS = [
-  [0.0, 'If you shot'], [0.8, 'a bullet'], [1.4, 'at ancient armor'], [2.6, 'some people think'],
-  [3.9, 'it could actually'], [4.7, 'stop the impact'], [6.1, 'But armor'], [6.7, 'like chain mail'],
-  [7.9, 'was designed'], [8.6, 'to block'], [9.3, 'slashing swords'], [10.7, 'And plate armor'],
-  [11.7, 'was even better'], [12.7, 'at deflecting'], [13.4, 'strikes'], [14.1, 'by spreading'],
-  [14.9, 'the blunt force'], [15.9, 'across more area'], [17.3, 'lessening'], [18.0, 'its impact'],
-  [18.9, 'But these materials'], [20.2, "weren't"], [20.5, 'very good'], [21.3, 'at stopping'],
-  [22.0, 'arrows'], [22.7, 'which had'], [23.3, 'enough energy'], [24.2, 'to enter'], [24.8, 'the armor'],
-  [25.4, 'So a bullet'], [26.3, 'would have'], [26.7, 'no trouble'], [27.5, 'going'], [28.0, 'right through', 28.8],
+  [0.0, 'E se você'], [0.8, 'atirar'], [1.4, 'em armaduras antigas'], [2.6, 'algumas pessoas'],
+  [3.9, 'acham que'], [4.7, 'pode parar o impacto'], [6.1, 'Mas armaduras'], [6.7, 'de malha'],
+  [7.9, 'foram feitas'], [8.6, 'para bloquear'], [9.3, 'espadas cortantes'], [10.7, 'E a armadura'],
+  [11.7, 'de placas'], [12.7, 'era ainda melhor'], [13.4, 'em desviar'], [14.1, 'golpes'],
+  [14.9, 'espalhando'], [15.9, 'a força'], [17.3, 'por mais área'], [18.0, 'e reduzindo'],
+  [18.9, 'Mas esses materiais'], [20.2, 'não eram'], [20.5, 'muito bons'], [21.3, 'em parar'],
+  [22.0, 'flechas'], [22.7, 'que tinham'], [23.3, 'energia suficiente'], [24.2, 'para entrar'], [24.8, 'na armadura'],
+  [25.4, 'Então uma bala'], [26.3, 'passaria'], [26.7, 'sem dificuldade'], [27.5, 'direto'], [28.0, 'através dela', 28.8],
 ];
 // [fadeInStart, fullStart, fullEnd, fadeOutEnd] to black
 export const FADES = [[6.02, 6.2, 6.3, 6.46]];

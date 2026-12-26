@@ -11,7 +11,7 @@ sys.path.insert(0, str(HERE.parents[1] / 'kit'))
 import anim  # noqa: E402
 
 BUILT_IN = ['savanna', 'steppe', 'sea', 'dune', 'ice', 'orbit', 'moon', 'mars']
-DEFAULTS = {'title': 'Keep going', 'worlds': BUILT_IN, 'grain': 1}
+DEFAULTS = {'title': 'Siga em frente', 'worlds': BUILT_IN, 'grain': 1}
 
 
 def check(spec):

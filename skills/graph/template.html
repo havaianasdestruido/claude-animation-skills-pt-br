@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="pt-BR"><head><meta charset="utf-8">
 <style>
 @font-face{font-family:'Inter';font-weight:500;src:url(fonts/inter-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Inter Tight';font-weight:700;src:url(fonts/inter-tight-latin-700-normal.woff2) format('woff2')}
@@ -44,7 +44,7 @@ const last = V[V.length - 1] || 1;
 const FINAL = SPEC.final != null ? Number(SPEC.final) : last;
 const scale = FINAL / last;                                // the count shows (value under the tip) x scale
 const dec = SPEC.decimals || 0;
-const fmt = (x) => (SPEC.prefix || '') + x.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + (SPEC.suffix || '');
+const fmt = (x) => (SPEC.prefix || '') + x.toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + (SPEC.suffix || '');
 // shrink the big number if its widest state would run past the right margin
 const num = document.getElementById('num');
 {

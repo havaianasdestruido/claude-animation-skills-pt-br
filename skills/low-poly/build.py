@@ -12,7 +12,7 @@ import anim  # noqa: E402
 
 import re  # noqa: E402
 
-DEFAULTS = {'lines': ['he waited every day', 'for almost 10 years'], 'sign': 'SHIBUYA', 'prev': 'EBISU', 'next': 'HARAJUKU', 'snow': True}
+DEFAULTS = {'lines': ['ele esperava todo dia', 'por quase 10 anos'], 'sign': 'SHIBUYA', 'prev': 'EBISU', 'next': 'HARAJUKU', 'snow': True}
 
 
 def check(spec):

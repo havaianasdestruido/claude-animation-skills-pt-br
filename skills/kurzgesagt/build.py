@@ -10,7 +10,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / 'kit'))
 import anim  # noqa: E402
 
-DEFAULTS = {'lines': ['Could every planet fit', 'between Earth and the Moon?', 'At its farthest, yes.'], 'tag': 'They all fit'}
+DEFAULTS = {'lines': ['Todos os planetas cabem', 'entre a Terra e a Lua?', 'Na maior distância, sim.'], 'tag': 'Todos cabem'}
 
 
 def check(spec):
