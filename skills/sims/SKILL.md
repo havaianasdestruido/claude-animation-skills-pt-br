@@ -1,150 +1,151 @@
 ---
 name: sims
-description: Makes a 2004 life-sim game scene for a reel, in the style of The Sims. A house with the walls cut away seen from above, striped wallpaper, a slightly stiff game person with painted clothes and a floating crystal over the head, glossy blue need bars and a pop-up game message. The built-in scene is a Sim making toast, the toaster erupts, the crystal flips from green to red and the needs crash. Rendered with three.js, every texture drawn in code. Use when the user runs /sims or asks for a Sims-style, life-sim or 2000s PC game animation, or "my life as a Sims game".
+description: Cria uma cena de jogo de simulação de vida de 2004 para um reel, no estilo The Sims, com interface e mensagens em português do Brasil. Uma casa com as paredes cortadas vista de cima, papel de parede listrado, um personagem meio rígido com roupas pintadas e um cristal flutuante sobre a cabeça, barras de necessidades azuis brilhantes e uma mensagem pop-up do jogo. A cena embutida é um Sim fazendo torrada, a torradeira explode, o cristal muda de verde para vermelho e as necessidades despencam. Renderizado com three.js, toda textura desenhada em código. Use quando o usuário executar /sims ou pedir uma animação no estilo The Sims, de simulação de vida ou de jogo de PC dos anos 2000, ou "minha vida como um jogo The Sims".
 ---
 
 # /sims
 
 ```
 ┌──────────────────────┐
-│ ▟▀▀▀▀▀▀▀▀▀▙ lawn     │  the house with the walls cut away
-│[▦ New skill: Cooking]│  the blue game message pops last
-│ ║│║│║│║   ◆    ▐▌   │  a crystal: green, then red
-│  ▲▲▲     \o/  (▲)   │  the toaster blows, he panics
-│ ▲▟██▙▲    █          │  fire runs along the counter
-│ [Hunger ▂▁▁]  / \    │  need bars crash, red - - float up
-│ [Energy ▂▁▁] (___)   │  a glowing ring at his feet
+│ ▟▀▀▀▀▀▀▀▀▀▙ gramado  │  a casa com as paredes cortadas
+│[▦ Nova habilidade:    │  a mensagem azul do jogo aparece por último
+│  Cozinhar · nível 0] │
+│ ║│║│║│║   ◆    ▐▌   │  um cristal: verde, depois vermelho
+│  ▲▲▲     \o/  (▲)   │  a torradeira estoura, ele entra em pânico
+│ ▲▟██▙▲    █          │  fogo corre pela bancada
+│ [Fome ▂▁▁]  / \     │  barras despencam, traços vermelhos "- -" sobem
+│ [Energia ▂▁▁] (___)   │  anel brilhante aos pés dele
 └──────────────────────┘
 ```
 
-## First use
-This skill's folder is the "Base directory" Claude Code shows when it loads it.
+## Primeiro uso
+A pasta desta skill é o "Base directory" que o Claude Code mostra ao carregá-la.
 ```bash
 SKILL_DIR="<base directory of this skill>"
 KIT=$(python3 -c 'import os,sys;print(os.path.realpath(os.path.join(sys.argv[1],"..","..","kit")))' "$SKILL_DIR")
 [ -s "$KIT/vendor/gsap.min.js" ] && [ -d "$KIT/node_modules/three" ] || bash "$KIT/setup.sh"
 ```
-Needs ffmpeg and Node.
+No Windows, execute a instalação com `powershell -ExecutionPolicy Bypass -File ...\kit\setup.ps1`; em sistemas Unix, use `./install.sh`. Precisa de ffmpeg e Node.
 
-## Steps
-1. **Pick the route.** Toast, or only new words? Use the built-in scene. Any other story ("my Sim works from home") needs a new scene, see below.
-2. **Words.** The message is the punchline: a proud game line, then the sad truth ("New skill: Cooking" / "level 0"). No full stops.
-3. **Spec.** Write `<name>.sims.json` (below).
-4. **Build.** Run `python3 "$SKILL_DIR/build.py" <spec.json>`. It takes about 2 minutes (WebGL in headless Chrome). Add `--snap 1.9,2.6,3.4` for quick PNGs.
-5. **Check** the sheet: all words, the Sim's face and the crystal sit inside the red frame (the blue boxes may touch its edge), and the crystal never hides behind the message.
-6. **Hand over** the mp4 path.
+## Passos
+1. **Escolha o caminho.** Torrada ou só novas palavras? Use a cena embutida. Qualquer outra história ("meu Sim trabalha em casa") precisa de uma cena nova, veja abaixo.
+2. **Palavras.** A mensagem é o punchline: uma linha orgulhosa do jogo e depois a triste realidade ("Nova habilidade:" / "Cozinhar · nível 0"). Sem ponto final.
+3. **Spec.** Escreva `<name>.sims.json` (abaixo).
+4. **Build.** Execute `python3 "$SKILL_DIR/build.py" <spec.json>`. Leva cerca de 2 minutos (WebGL no Chrome headless). Adicione `--snap 1.9,2.6,3.4` para PNGs rápidos.
+5. **Confira** a folha: todas as palavras, o rosto do Sim e o cristal ficam dentro da moldura vermelha (as caixas azuis podem encostar na borda), e o cristal nunca fica escondido atrás da mensagem.
+6. **Entregue** o caminho do mp4.
 
 ## Spec
 ```json
-{"lines": ["New skill: Cooking", "level 0"], "needs": ["Hunger", "Fun", "Comfort", "Energy"], "wallpaper": "teal", "shirt": "#6a5136"}
+{"lines": ["Nova habilidade:", "Cozinhar · nível 0"], "needs": ["Fome", "Diversão", "Conforto", "Energia"], "wallpaper": "teal", "shirt": "#6a5136"}
 ```
-- **`lines`**: the game message. Line one up to about 19 characters, line two up to about 24.
-- **`needs`**: the four bars. Keep each word to 8 characters.
-- **`wallpaper`**: the kitchen: `teal`, `mustard`, `rose` or `sky`.
-- **`shirt`**: the T-shirt, any hex colour.
-- **`hold`** (optional): extra seconds at the end, and everything keeps moving. **`out`** (optional): the output path.
+- **`lines`**: a mensagem do jogo. Primeira linha até ~19 caracteres, segunda até ~24.
+- **`needs`**: as quatro barras. Mantenha cada palavra em até 8 caracteres.
+- **`wallpaper`**: a cozinha: `teal`, `mustard`, `rose` ou `sky`.
+- **`shirt`**: a camiseta, qualquer cor hex.
+- **`hold`** (opcional): segundos extras no fim, com tudo ainda em movimento. **`out`** (opcional): caminho de saída.
 
-Timeline: bread in and lever down (0–1.0 s), the toaster smokes and rattles while he leans in and pokes it (1.3–2.3 s), it erupts (2.3 s), the crystal flips to red (2.4 s), the needs crash (2.4–3.0 s), the message pops (2.82 s), a burnt slice lands on his head (3.3 s). For a reel that shows about 2 seconds, start at 1.6 s.
+Linha do tempo: pão entrando e alavanca para baixo (0–1,0 s), a torradeira fumaça e treme enquanto ele se inclina e cutuca (1,3–2,3 s), ela explode (2,3 s), o cristal vira vermelho (2,4 s), as necessidades despencam (2,4–3,0 s), a mensagem aparece (2,82 s), uma fatia queimada cai na cabeça dele (3,3 s). Para um reel de cerca de 2 segundos, comece em 1,6 s.
 
-## Make another scene
-`template.html` has two marked parts. Copy it next to the spec, set `"template": "my-scene.html"`, keep everything under **STYLE KIT** and replace everything under **SCENE**. Metres everywhere: x goes right, y up, z towards the camera.
+## Fazer outra cena
+`template.html` tem duas partes marcadas. Copie-o ao lado da spec, defina `"template": "my-scene.html"`, mantenha tudo sob **STYLE KIT** e substitua tudo sob **SCENE**. Metros em todo lugar: x vai para a direita, y para cima, z em direção à câmera.
 
-`p` is the group a prop goes into; `null` puts it straight in the world. `ry` turns it (radians). `t0` is always the second when something starts.
+`p` é o grupo onde um adereço entra; `null` coloca-o direto no mundo. `ry` gira o objeto (radianos). `t0` é sempre o segundo em que algo começa.
 
-**Camera and time**
+**Câmera e tempo**
 
-| Function | What it does |
+| Função | O que faz |
 |---|---|
-| `gameCam({target: [x, y, z], az, pitch, zoom, shake})` | The game camera, angles in degrees. `zoom` is pixels per metre: 180 shows the house, 430 makes the Sim a third of the frame. |
-| `track(t, [[time, value], ...])` | One smooth curve through keys. A value can be a number or an array. |
-| `smooth(a, b, t)`, `pop(age)` | A soft 0 to 1 step, and a 0 to 1 with overshoot for things that pop in. |
-| `onScreen(point)` | Where a 3D point lands on the picture, as `[x, y]` pixels. |
+| `gameCam({target: [x, y, z], az, pitch, zoom, shake})` | A câmera do jogo, ângulos em graus. `zoom` é pixels por metro: 180 mostra a casa, 430 deixa o Sim com um terço do quadro. |
+| `track(t, [[time, value], ...])` | Uma curva suave por pontos-chave. Um valor pode ser número ou array. |
+| `smooth(a, b, t)`, `pop(age)` | Um passo suave de 0 a 1, e um 0 a 1 com exagero para coisas que surgem com pop. |
+| `onScreen(point)` | Onde um ponto 3D cai na imagem, como `[x, y]` em pixels. |
 
-**House and garden**
+**Casa e jardim**
 
-| Function | What it does |
+| Função | O que faz |
 |---|---|
-| `wall([x, z], [x, z], {h, paper, cut, holes})` | A papered wall with red trim and a black cut edge. `cut` = `[[metres along, height], ...]` from the first point to the second (full height is 2.35), `holes` = `[[x, y, w, h], ...]`. Papers: `teal`, `mustard`, `rose`, `sky`, `cream`, `moss`. |
-| `floor(x0, x1, z0, z1, colour, kind)` | `tile`, `planks` or `carpet`, with lamp light and dark edges painted in. |
-| `door(wall, x)` | A panelled door, x metres along a wall. |
-| `windowFrame(wall, x, y, w, h)` | A window; give the wall the same numbers in `holes`. |
-| `picture(wall, x, y, w, h, draw)` | A framed picture. `draw(g, w, h)` paints a 96 px canvas. |
-| `roomLight(x, z, strength, reach)` | A warm ceiling lamp, one per room. |
-| `lawn()`, `road(z)`, `path(x, z, w, d)` | Grass, a street with pavements, a stone path. |
-| `hedge(x, z, length, ry)`, `tree(x, z, size)` | Bright hedges and a leafy tree. A hedge runs along x; `ry` = `Math.PI / 2` runs it along z. |
+| `wall([x, z], [x, z], {h, paper, cut, holes})` | Uma parede com papel de parede, acabamento vermelho e borda de corte preta. `cut` = `[[metros ao longo, altura], ...]` do primeiro ponto ao segundo (altura total é 2,35), `holes` = `[[x, y, w, h], ...]`. Papéis: `teal`, `mustard`, `rose`, `sky`, `cream`, `moss`. |
+| `floor(x0, x1, z0, z1, colour, kind)` | `tile`, `planks` ou `carpet`, com luz de lâmpada e bordas escuras pintadas. |
+| `door(wall, x)` | Uma porta com painéis, a x metros ao longo de uma parede. |
+| `windowFrame(wall, x, y, w, h)` | Uma janela; passe os mesmos números em `holes` na parede. |
+| `picture(wall, x, y, w, h, draw)` | Um quadro moldurado. `draw(g, w, h)` pinta um canvas de 96 px. |
+| `roomLight(x, z, strength, reach)` | Uma lâmpada quente de teto, uma por cômodo. |
+| `lawn()`, `road(z)`, `path(x, z, w, d)` | Grama, rua com calçadas, caminho de pedra. |
+| `hedge(x, z, length, ry)`, `tree(x, z, size)` | Sebes vivas e uma árvore folhuda. Uma sebe corre ao longo de x; `ry` = `Math.PI / 2` faz correr ao longo de z. |
 
-**Furniture and props**
+**Móveis e adereços**
 
-| Function | What it does |
+| Função | O que faz |
 |---|---|
-| `counter(p, length, x, z, ry, {back})` | Wooden cabinets, 0.9 m high, running along +x from that point with the doors facing +z. `back: true` adds doors behind. |
-| `fridge`, `stove`, `sofa`, `bed` `(p, x, z, ry)` | Big furniture. `sofa` and `bed` also take a colour. |
-| `table(p, x, z)`, `chair(p, x, z, ry)`, `lamp(p, x, z, height)` | Dining table, chair, floor lamp with a glow. |
-| `plant(p, x, y, z, size)`, `bin(p, x, z, colour)`, `rug(x, z, w, d)` | Small things that fill a room. |
-| `toaster(p, x, y, z, ry, size)` | `.set({lever, heat, char})`, each 0 to 1. Shake and stretch it through `.k`. |
-| `bread(p, burnt)` | One slice. |
-| `box`, `rbox`, `cyl` | Your own props: `box(p, w, h, d, material, x, y, z)`, `rbox(p, w, h, d, radius, material, x, y, z)`, `cyl(p, rTop, rBottom, h, material, x, y, z)`. |
-| `matte`, `gloss`, `woodTex`, `paint`, `mottle`, `panel` | Flat and shiny materials, wood, a painted canvas, brush marks, a raised panel. |
-| `blob(p, w, d, x, z, opacity)` | The soft dark patch under everything that stands on the floor. |
+| `counter(p, length, x, z, ry, {back})` | Armários de madeira, 0,9 m de altura, correndo ao longo de +x a partir desse ponto com as portas voltadas para +z. `back: true` acrescenta portas atrás. |
+| `fridge`, `stove`, `sofa`, `bed` `(p, x, z, ry)` | Móveis grandes. `sofa` e `bed` também recebem uma cor. |
+| `table(p, x, z)`, `chair(p, x, z, ry)`, `lamp(p, x, z, height)` | Mesa de jantar, cadeira, luminária de pé com brilho. |
+| `plant(p, x, y, z, size)`, `bin(p, x, z, colour)`, `rug(x, z, w, d)` | Peças pequenas que preenchem o cômodo. |
+| `toaster(p, x, y, z, ry, size)` | `.set({lever, heat, char})`, cada um de 0 a 1. Agite e estique pelo `.k`. |
+| `bread(p, burnt)` | Uma fatia de pão. |
+| `box`, `rbox`, `cyl` | Seus próprios adereços: `box(p, w, h, d, material, x, y, z)`, `rbox(p, w, h, d, radius, material, x, y, z)`, `cyl(p, rTop, rBottom, h, material, x, y, z)`. |
+| `matte`, `gloss`, `woodTex`, `paint`, `mottle`, `panel` | Materiais foscos e brilhantes, madeira, canvas pintado, marcas de pincel, painel relevado. |
+| `blob(p, w, d, x, z, opacity)` | A mancha escura e suave sob tudo que está no chão. |
 
-**People**
+**Pessoas**
 
-| Function | What it does |
+| Função | O que faz |
 |---|---|
-| `makeSim({shirt, trim, jeans, skin, hair, shoes})` | A person, all colours as hex. |
-| `.pose(P)`, `.face(name)` | Puts the body in a pose; the face is `calm`, `curious` or `panic`. |
-| `.place([x, y, z], yaw)`, `.local([x, y, z])` | Stand him somewhere, then turn a place in the room into a hand target. |
-| `.top()`, `.B.head` | The point over his head, and the bones if you want to attach something. |
-| `STAND`, `mixPose(a, b, k)` | The resting pose, and a blend of two poses. |
-| `crystal(p, size)` | `.set(point, t, mood, spin, scale)`. `mood` 0 is green, 1 is red. |
-| `footRing()` | The glowing ring: `.set(x, z, mood, scale, opacity)`. |
+| `makeSim({shirt, trim, jeans, skin, hair, shoes})` | Uma pessoa, todas as cores em hex. |
+| `.pose(P)`, `.face(name)` | Coloca o corpo em uma pose; o rosto é `calm`, `curious` ou `panic`. |
+| `.place([x, y, z], yaw)`, `.local([x, y, z])` | Posiciona a pessoa e transforma um ponto do cômodo em alvo para a mão. |
+| `.top()`, `.B.head` | O ponto acima da cabeça e os ossos, se quiser prender algo. |
+| `STAND`, `mixPose(a, b, k)` | A pose de repouso e a mistura de duas poses. |
+| `crystal(p, size)` | `.set(point, t, mood, spin, scale)`. `mood` 0 é verde, 1 é vermelho. |
+| `footRing()` | O anel brilhante: `.set(x, z, mood, scale, opacity)`. |
 
-**Effects**
+**Efeitos**
 
-| Function | What it does |
+| Função | O que faz |
 |---|---|
-| `fire([{p, t0, s, tall, n, end}, ...])` | Flames at point `p`, `s` metres wide, `tall` times as high. Set the returned `.value = t` each frame. |
-| `smoke([{p, t0, life, v, s, k, a}, ...])` | Puffs: speed `v`, size `s`, `k` 0 white to 1 black, opacity `a`. Set `.value = t` each frame. |
-| `burst({p, t0, n, speed, color, size, life, hot})` | Thrown crumbs, or sparks with `hot: true`. `.set(t)` each frame. |
-| `halo(size, colour, opacity)` | A soft glow to add to the scene. |
+| `fire([{p, t0, s, tall, n, end}, ...])` | Chamas no ponto `p`, `s` metros de largura, `tall` vezes mais altas. Defina `.value = t` no retorno a cada quadro. |
+| `smoke([{p, t0, life, v, s, k, a}, ...])` | Pufs: velocidade `v`, tamanho `s`, `k` 0 branco a 1 preto, opacidade `a`. Defina `.value = t` a cada quadro. |
+| `burst({p, t0, n, speed, color, size, life, hot})` | Migalhas arremessadas, ou faíscas com `hot: true`. Chame `.set(t)` a cada quadro. |
+| `halo(size, colour, opacity)` | Um brilho suave para somar à cena. |
 
-**Building your own things**
+**Construindo as suas coisas**
 
-| Function | What it does |
+| Função | O que faz |
 |---|---|
-| `group(p, x, y, z, ry)` | An empty holder: put parts in it, then move or turn it as one. |
-| `add(p, geometry, material, x, y, z, {r: [rx, ry, rz], cast, recv})` | Any three.js shape, with shadows on. |
-| `tube(nu, nv, (u, v) => [x, y, z], (u, v) => [u, v])` | A smooth skin for bodies, heads and limbs. `u` runs round it and `v` runs along it, both 0 to 1. `sect([[v, a, b], ...], v)` gives the widths between keys. |
-| `paint(w, h, (g, w, h) => ...)` | A painted texture. Inside it: `fade` (linear gradient), `glow` (round gradient), `stroke(g, points, colour, width)`, `mottle`, `darkEdges`, and `tone(hex, brightness, alpha)` for a lighter or darker colour. |
-| `rnd()`, `rr(a, b)` | Seeded random numbers. Only while building, never inside `renderAt`. |
-| `hash2(i, j, seed)`, `vnoise` | Random numbers you may use inside `renderAt`: the same input gives the same value (a flickering lamp). |
-| `lerp(a, b, k)`, `clamp(x, a, b)` | Blend and limit. |
-| `el(className, html)`, `show(element, on)` | Your own interface piece over the picture. Move it with `style.transform` in `renderAt`, not with CSS animation. |
-| `SPEC`, `CH`, `WT`, `BLACK` | The spec, the counter height (0.9), the wall thickness (0.12) and the black material of the cut edges. |
+| `group(p, x, y, z, ry)` | Um suporte vazio: coloque peças dentro e mova ou gire tudo junto. |
+| `add(p, geometry, material, x, y, z, {r: [rx, ry, rz], cast, recv})` | Qualquer forma three.js, com sombras ligadas. |
+| `tube(nu, nv, (u, v) => [x, y, z], (u, v) => [u, v])` | Uma pele suave para corpos, cabeças e membros. `u` contorna e `v` percorre, ambos de 0 a 1. `sect([[v, a, b], ...], v)` dá as larguras entre pontos-chave. |
+| `paint(w, h, (g, w, h) => ...)` | Uma textura pintada. Dentro: `fade` (gradiente linear), `glow` (gradiente radial), `stroke(g, points, colour, width)`, `mottle`, `darkEdges` e `tone(hex, brightness, alpha)` para clarear ou escurecer uma cor. |
+| `rnd()`, `rr(a, b)` | Números aleatórios com seed. Só na montagem, nunca dentro de `renderAt`. |
+| `hash2(i, j, seed)`, `vnoise` | Números aleatórios que podem ser usados em `renderAt`: a mesma entrada dá o mesmo valor (lâmpada piscando). |
+| `lerp(a, b, k)`, `clamp(x, a, b)` | Misturar e limitar. |
+| `el(className, html)`, `show(element, on)` | Sua própria peça de interface sobre a imagem. Mova com `style.transform` em `renderAt`, não com animação CSS. |
+| `SPEC`, `CH`, `WT`, `BLACK` | A spec, a altura da bancada (0,9), a espessura da parede (0,12) e o material preto das bordas de corte. |
 
 **Interface**
 
-| Function | What it does |
+| Função | O que faz |
 |---|---|
-| `needPanel(words)` | Four bars: `.set(index, 0..1, t)`. Low bars turn red and blink. |
-| `minus(n)` | Floating red dashes: `.set(age, x, y)`. For a need that goes up, copy it and draw green plus signs. |
-| `notice(lines, icon)` | The blue message box: `.set(age)`. |
-| `bubble(icon)` | A speech bubble with a picture: `.set(age, x, y, t)`, where x, y is the tip of its tail. |
-| `ICON` | The small pictures (`flame`, `toast`). Add your own SVG paths, 120 x 120, before you call `notice` or `bubble`. |
+| `needPanel(words)` | Quatro barras: `.set(index, 0..1, t)`. Barras baixas ficam vermelhas e piscam. |
+| `minus(n)` | Traços vermelhos flutuantes: `.set(age, x, y)`. Para uma necessidade que sobe, copie e desenhe sinais de mais verdes. |
+| `notice(lines, icon)` | A caixa de mensagem azul: `.set(age)`. |
+| `bubble(icon)` | Um balão de fala com figura: `.set(age, x, y, t)`, em que x, y é a ponta do rabinho. |
+| `ICON` | As figurinhas (`flame`, `toast`). Adicione seus próprios caminhos SVG, 120 x 120, antes de chamar `notice` ou `bubble`. |
 
-1. **Room.** Build the two back walls at full height, let the side wall step down towards the camera with `cut`, and leave only a 16 cm stub in front. Put a second room behind it, and grass outside.
-2. **Pose.** A pose is `{...STAND, ...}` with a few changes. Hands and feet are points in metres in front of the Sim (+x his left, +y up, +z forward), and the elbows and knees follow. Turn him with `yaw`: 0 faces the camera side, `-Math.PI / 2` faces left.
-3. **Action.** Write one small function per action, `(t) => pose`, and blend them with `mixPose`. Let him stand side-on to the thing he uses, so the camera sees his face and his hands.
-4. **Night.** The kit lights a sunny day. For a night, set `scene.background` and `scene.fog.color` to a dark blue, turn the three lights `hemi`, `sun` and `fill` down and blue, and let one object in the room be the lamp (a `THREE.SpotLight` with a shadow plus a `halo`). Put the three light levels in one function of `k`, and you can switch the room on at the crash.
-5. **An animal or another hero.** `makeSim` only makes people. Build another hero from `tube` bodies with painted textures, arms that reach for points, a `set(P)` pose and a `top()` for the crystal. Keep the crystal and the ring on whoever is the hero.
-6. **A pile or an avalanche.** Give every object a start and an end place while building, and fly it between them with a thrown curve. Nothing is simulated, so any frame can be drawn on its own.
-7. **Room for the panel.** The need panel covers x 70-566, y 1112-1474 and the message y 256-456. Keep the hero's face and hands between them and right of the middle, and the hero's feet or the pile may go behind the panel.
-8. **Clock.** Put it all in `renderAt(t)`. It must depend on `t` only: no clocks, no counters, random numbers only while building.
+1. **Cômodo.** Construa as duas paredes do fundo na altura total, deixe a parede lateral descer em degraus até a câmera com `cut` e deixe só um toco de 16 cm na frente. Coloque um segundo cômodo atrás e grama do lado de fora.
+2. **Pose.** Uma pose é `{...STAND, ...}` com algumas alterações. Mãos e pés são pontos em metros à frente do Sim (+x é a esquerda dele, +y para cima, +z para a frente), e cotovelos e joelhos acompanham. Gire com `yaw`: 0 olha para o lado da câmera, `-Math.PI / 2` olha para a esquerda.
+3. **Ação.** Escreva uma função pequena por ação, `(t) => pose`, e misture com `mixPose`. Deixe-o de lado em relação ao objeto que usa, para que a câmera veja o rosto e as mãos.
+4. **Noite.** O kit ilumina um dia ensolarado. Para noite, defina `scene.background` e `scene.fog.color` como azul escuro, abaixe e azule as três luzes `hemi`, `sun` e `fill`, e faça um objeto do cômodo ser a lâmpada (uma `THREE.SpotLight` com sombra mais um `halo`). Coloque os três níveis de luz numa única função de `k`, e você acende o cômodo no momento da explosão.
+5. **Um animal ou outro herói.** `makeSim` só faz pessoas. Construa outro herói com corpos `tube` e texturas pintadas, braços que alcançam pontos, uma pose `set(P)` e um `top()` para o cristal. Mantenha o cristal e o anel em quem for o herói.
+6. **Uma pilha ou avalanche.** Dê a cada objeto um ponto inicial e final na montagem e faça-o voar entre eles numa curva de arremesso. Nada é simulado, então qualquer quadro pode ser desenhado sozinho.
+7. **Espaço para o painel.** O painel de necessidades cobre x 70-566, y 1112-1474 e a mensagem y 256-456. Mantenha o rosto e as mãos do herói entre eles e à direita do meio; os pés do herói ou a pilha podem passar atrás do painel.
+8. **Relógio.** Coloque tudo em `renderAt(t)`. Deve depender só de `t`: sem relógios, sem contadores, números aleatórios só na montagem.
 
-## Taste
-- One Sim, one silly disaster, one message. The joke is a normal day treated like a game.
-- The cut-away walls, the crystal and the blue panel carry the style. Keep all three in frame.
-- Stiff is good: bodies stay upright, arms do the acting, and the face swaps in one frame.
-- Keep the painted, slightly blurry textures. Sharp photo textures or glossy modern light break the look.
-- No game logos, no copied characters, interface art or music.
-- Named after the look of The Sims; not affiliated with Electronic Arts or Maxis.
+## Gosto
+- Um Sim, um desastre bobo, uma mensagem. A piada é um dia normal tratado como jogo.
+- As paredes cortadas, o cristal e o painel azul sustentam o estilo. Mantenha os três no quadro.
+- Rígido é bom: corpos ficam eretos, braços fazem a atuação e o rosto troca em um quadro.
+- Mantenha as texturas pintadas e levemente desfocadas. Texturas fotográficas nítidas ou luz moderna brilhante quebram o visual.
+- Sem logos de jogo, personagens, artes de interface ou música copiados.
+- Nomeado a partir do visual de The Sims; sem afiliação com Electronic Arts ou Maxis.

@@ -1,68 +1,68 @@
 ---
 name: roblox
-description: Makes a Roblox-style 3D animation for a reel, with blocky game people. Soft rounded plastic, simple drawn faces, bright clean rooms and one-word white captions. The built-in scene is "The floor is lava, at school" - the classroom floor cracks, a kid in a blue hoodie hops desk to desk, makes the big jump to the teacher's desk, and a classmate misses and pops into six blocks. Comes with a kit of characters, faces, poses and props for new scenes. Use when the user runs /roblox or asks for a Roblox-style, blocky character or game-world story animation.
+description: Cria uma animação 3D no estilo Roblox para um reel, com personagens em blocos e legendas em português do Brasil. Plástico arredondado e macio, rostos desenhados simples, salas claras e limpas e legendas brancas de uma palavra. A cena embutida é "O chão é lava, na escola": o piso da sala racha, um garoto de moletom azul salta de carteira em carteira, dá o grande salto para a mesa do professor, e um colega erra e se desfaz em seis blocos. Vem com um kit de personagens, rostos, poses e adereços para novas cenas. Use quando o usuário executar /roblox ou pedir uma animação no estilo Roblox, com personagens em blocos ou uma história em mundo de jogo.
 ---
 
 # /roblox
 
 ```
 ┌──────────────────────┐
-│ ▭  ▭   ▭   ▭   ▭  ▭  │  bright room, ceiling lamps
-│ ▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼ ◷  │  chalkboard with your words
+│ ▭  ▭   ▭   ▭   ▭  ▭  │  sala clara, luminárias no teto
+│ ▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼ ◷  │  quadro-negro com as suas palavras
 │ ┌──────────┐  (●)    │
-│ │NO RUNNING│ ┌▟█▙┐   │  the hero, arms up, on the desk
-│ └──────────┘ ▀▐█▌▀   │
-│  oof   \o/    ▐ ▌    │  classmates yell on their chairs
-│  ▣ ▪ ▫      ▄▄▄▄▄▄▄  │  the one who missed, in six blocks
-│ ≈≈≈≈ LAVA ≈≈█▌ ▐█≈≈  │  one-word caption, white, dark outline
+│ │PROIBIDO  │ ┌▟█▙┐   │  o herói, braços levantados, sobre a carteira
+│ │CORRER    │ ▀▐█▌▀   │
+│  ai!   \o/    ▐ ▌    │  colegas gritam nas carteiras
+│  ▣ ▪ ▫      ▄▄▄▄▄▄▄  │  o que errou, em seis blocos
+│ ≈≈≈≈ LAVA ≈≈█▌ ▐█≈≈  │  legenda de uma palavra, branca, contorno escuro
 └──────────────────────┘
 ```
 
-## First use
-This skill's folder is the "Base directory" Claude Code shows when it loads it.
+## Primeiro uso
+A pasta desta skill é o "Base directory" que o Claude Code mostra ao carregá-la.
 ```bash
 SKILL_DIR="<base directory of this skill>"
 KIT=$(python3 -c 'import os,sys;print(os.path.realpath(os.path.join(sys.argv[1],"..","..","kit")))' "$SKILL_DIR")
 [ -s "$KIT/vendor/gsap.min.js" ] && [ -d "$KIT/node_modules/three" ] || bash "$KIT/setup.sh"
 ```
-Needs ffmpeg and Node.
+No Windows, execute a instalação com `powershell -ExecutionPolicy Bypass -File ...\kit\setup.ps1`; em sistemas Unix, use `./install.sh`. Precisa de ffmpeg e Node.
 
-## Steps
-1. **Words.** Three captions that make one short sentence, one or two words each ("the floor" / "is" / "LAVA"). The last one is the punchline and stays on screen.
-2. **Spec.** Write `<name>.roblox.json` (below).
-3. **Build.** Run `python3 "$SKILL_DIR/build.py" <spec.json>`. It takes about 2 minutes (WebGL in headless Chrome). Add `--snap 1.7,2.6,3.2` for quick PNGs first.
-4. **Check** the sheet: the hero's face and the captions sit inside the red frame, and nothing covers his face.
-5. **Hand over** the mp4 path.
+## Passos
+1. **Palavras.** Três legendas que formam uma frase curta, uma ou duas palavras cada ("o chão" / "é" / "LAVA"). A última é o punchline e fica na tela.
+2. **Spec.** Escreva `<name>.roblox.json` (abaixo).
+3. **Build.** Execute `python3 "$SKILL_DIR/build.py" <spec.json>`. Leva cerca de 2 minutos (WebGL no Chrome headless). Adicione `--snap 1.7,2.6,3.2` para PNGs rápidos primeiro.
+4. **Confira** a folha: o rosto do herói e as legendas ficam dentro da moldura vermelha, e nada cobre o rosto dele.
+5. **Entregue** o caminho do mp4.
 
 ## Spec
 ```json
-{"lines": ["the floor", "is", "LAVA"], "oof": "oof", "board": ["NO", "RUNNING"], "hoodie": "#2f6bff", "beanie": "#ffc928"}
+{"lines": ["o chão", "é", "LAVA"], "oof": "ai!", "board": ["PROIBIDO", "CORRER"], "hoodie": "#2f6bff", "beanie": "#ffc928"}
 ```
-- **`lines`**: 1 to 3 captions. The first shows from 0.5 s, the second from 2.02 s, and the last slams in big at 2.28 s, on the jump. Keep the last one to 8 characters or fewer.
-- **`oof`**: the small word over the classmate who pops, from 2.92 s.
-- **`board`**: up to 2 lines of chalk writing, up to 9 characters each. Letters, digits and `! ? + - =` only.
-- **`hoodie`**, **`beanie`**: the hero's colours. Stay away from orange, or he gets lost in the lava.
-- **`hold`** (optional): extra seconds at the end. **`out`** (optional): the output path.
+- **`lines`**: de 1 a 3 legendas. A primeira aparece a partir de 0,5 s, a segunda a partir de 2,02 s, e a última encaixa grande em 2,28 s, no salto. Mantenha a última com até 8 caracteres.
+- **`oof`**: a palavrinha sobre o colega que se desfaz, a partir de 2,92 s.
+- **`board`**: até 2 linhas de giz, até 9 caracteres cada. Apenas letras, dígitos e `! ? + - =`.
+- **`hoodie`**, **`beanie`**: as cores do herói. Evite laranja, senão ele se perde na lava.
+- **`hold`** (opcional): segundos extras no fim. **`out`** (opcional): caminho de saída.
 
-Timeline: the floor cracks and breaks from the back wall to the front (0-2 s), the hero hops over three desks (0.44-1.78 s), sprints (1.78-2.28 s), jumps (2.28 s) and lands (2.76 s). The classmate falls in and pops at 2.82 s. The hero cheers, sees what happened (3.5 s), shrugs and cheers again.
+Linha do tempo: o chão racha e quebra da parede do fundo para a frente (0–2 s), o herói salta por três carteiras (0,44–1,78 s), corre (1,78–2,28 s), salta (2,28 s) e aterrissa (2,76 s). O colega cai e se desfaz em 2,82 s. O herói comemora, vê o que aconteceu (3,5 s), dá de ombros e comemora de novo.
 
-## Make another scene
-`template.html` has two marked parts. Copy it next to the spec, set `"template": "my-scene.html"`, keep everything under `STYLE KIT` and replace everything under `SCENE`.
+## Fazer outra cena
+`template.html` tem duas partes marcadas. Copie-o ao lado da spec, defina `"template": "my-scene.html"`, mantenha tudo sob `STYLE KIT` e substitua tudo sob `SCENE`.
 
-1. Call `makeStage()` once. Build people, props and effects once, outside `renderAt`.
-2. Write `renderAt(t)`: pose the people, move the props, set the camera, call `stage.render()`, then draw the captions.
-3. Keep the last two lines of the script (the `hf-seek` listener and the first `renderAt` call).
-4. The spec fields `lines`, `oof` and `board` reach your scene as `SPEC.lines`, `SPEC.oof` and `SPEC.board`. Write the ones you use into your spec, or you get the lava scene's words.
+1. Chame `makeStage()` uma vez. Construa pessoas, adereços e efeitos uma vez, fora de `renderAt`.
+2. Escreva `renderAt(t)`: ponha as pessoas em pose, mova os adereços, ajuste a câmera, chame `stage.render()` e depois desenhe as legendas.
+3. Mantenha as duas últimas linhas do script (o listener `hf-seek` e a primeira chamada a `renderAt`).
+4. Os campos da spec `lines`, `oof` e `board` chegam à sua cena como `SPEC.lines`, `SPEC.oof` e `SPEC.board`. Escreva os que usar na sua spec, ou aparecerão as palavras da cena da lava.
 
-Everything must be a function of `t` only. No `Math.random()`, no clocks, nothing that remembers the last frame: use `rng(seed)` at set-up time.
+Tudo deve ser função apenas de `t`. Sem `Math.random()`, sem relógios, nada que lembre o quadro anterior: use `rng(seed)` na montagem.
 
-One unit is one "stud". A kid is 5.2 tall, stands on y 0 and faces +z, towards the camera. Angles are in degrees.
+Uma unidade é um "stud". Um garoto tem 5,2 de altura, fica em y 0 e olha para +z, em direção à câmera. Ângulos em graus.
 
 ```js
 const stage = makeStage(), { scene, camera } = stage;
 makeRoom(scene);
 const kid = makeKid({ shirt: '#2f6bff', hoodie: true, pants: '#3a3f55', hair: ['curly', '#2a1d1a'] }); scene.add(kid.root);
-const word = caption('hello', { t0: .4, size: 120 });
+const word = caption('olá', { t0: .4, size: 120 });
 function renderAt(t) {
   pose(kid, t < 1 ? POSES.run(t * 23) : mix(POSES.land(), POSES.cheer(t), smooth(1, 1.3, t)));
   camera.position.set(0, 5, 15); camera.lookAt(0, 4, 0);
@@ -70,53 +70,53 @@ function renderAt(t) {
 }
 ```
 
-**People**
-- `makeKid({...})`: a person. `skin, shirt, stripe, collar, pants, skirt, dungarees, shoes, sole, hair, hat, hoodie, string, badge, pack, sleeveBand, glasses, face`. Hair: `short swoop bob long pony buns curly spiky`. Hats: `beanie cap band`. Badges: `bolt star heart`. Face extras: `plaster freckles blush brow`.
-- `pose(kid, {...})`: puts the kid in a pose. Limbs are `[swing forwards, out to the side, bend]`. The lowest foot always stays on `y`, unless `air: true`.
-- `POSES`: `stand sit run hop leap crouch land cheer yell panic point balance flail shrug`. `run` takes a phase, `hop` and `leap` take 0..1 through the jump, and the others take the time. `crouch`, `land` and `shrug` take nothing.
-- `mix(poseA, poseB, k)`: blends two poses. Anticipation is a `mix` into `crouch`, and follow-through is a `mix` from `land` into the next pose.
-- `setFace(kid, name)`, or `face:` in a pose: `smile happy grin focus go yell yell2 shock scared wince worry sideeye awkward blink dizzy`.
-- `hopPath(t, stops, heights)`: where a kid is while hopping from place to place.
-- `FACES.sleep = { eyes: 'closed', brow: 0, lift: 0, mouth: 'none' }` adds a face. Eyes: `dot wide happy closed shut x`. Mouths: `smile side line wavy o laugh yell YELL grin teeth tongue none`.
-- `makePieces(spec)` + `popPieces(pieces, secondsSincePop, [x, y, z], floorY)`: the same kid as six loose blocks that fly up, land and bob.
+**Pessoas**
+- `makeKid({...})`: uma pessoa. `skin, shirt, stripe, collar, pants, skirt, dungarees, shoes, sole, hair, hat, hoodie, string, badge, pack, sleeveBand, glasses, face`. Cabelos: `short swoop bob long pony buns curly spiky`. Chapéus: `beanie cap band`. Distintivos: `bolt star heart`. Extras no rosto: `plaster freckles blush brow`.
+- `pose(kid, {...})`: coloca o garoto em uma pose. Membros são `[balanço para a frente, abertura para o lado, dobra]`. O pé mais baixo fica sempre em `y`, salvo com `air: true`.
+- `POSES`: `stand sit run hop leap crouch land cheer yell panic point balance flail shrug`. `run` recebe uma fase, `hop` e `leap` recebem 0..1 ao longo do salto, e as demais recebem o tempo. `crouch`, `land` e `shrug` não recebem nada.
+- `mix(poseA, poseB, k)`: mistura duas poses. Antecipação é um `mix` para `crouch`, e acompanhamento é um `mix` de `land` para a próxima pose.
+- `setFace(kid, name)`, ou `face:` numa pose: `smile happy grin focus go yell yell2 shock scared wince worry sideeye awkward blink dizzy`.
+- `hopPath(t, stops, heights)`: onde um garoto está enquanto salta de lugar em lugar.
+- `FACES.sleep = { eyes: 'closed', brow: 0, lift: 0, mouth: 'none' }` adiciona um rosto. Olhos: `dot wide happy closed shut x`. Bocas: `smile side line wavy o laugh yell YELL grin teeth tongue none`.
+- `makePieces(spec)` + `popPieces(pieces, secondsSincePop, [x, y, z], floorY)`: o mesmo garoto como seis blocos soltos que voam, caem e quicam.
 
-**Animals and other creatures.** Start from `makeKid`, so `pose` and `POSES` still work, then swap the parts:
-- The joints are `root tilt trunk neck head armL armR elbowL elbowR legL legR`. Hang ears, paws, a tail or something to hold on them with `add(...)` or `group(...)`.
-- `kid.head.clear()` empties the head for your own. `kid.trunk.remove(kid.trunk.children[0], kid.trunk.children[1])` takes off the torso and collar.
-- `pose()` sets a human face every frame, so paint your own eyes and mouth with `paint(...)` on small planes and set them after `pose()`.
-- Short legs: scale `legL` and `legR` in y, then multiply `kid.tilt.position.y` by the same number after every `pose()`.
-- Use white eyes on dark fur. The ink-coloured `dot` eyes vanish there.
+**Animais e outras criaturas.** Comece de `makeKid`, para que `pose` e `POSES` continuem funcionando, e troque as peças:
+- As articulações são `root tilt trunk neck head armL armR elbowL elbowR legL legR`. Pendure orelhas, patas, rabo ou algo para segurar com `add(...)` ou `group(...)`.
+- `kid.head.clear()` esvazia a cabeça para a sua. `kid.trunk.remove(kid.trunk.children[0], kid.trunk.children[1])` tira o tronco e a gola.
+- `pose()` define um rosto humano a cada quadro, então pinte seus próprios olhos e boca com `paint(...)` em planos pequenos e defina-os depois de `pose()`.
+- Pernas curtas: escale `legL` e `legR` em y e multiplique `kid.tilt.position.y` pelo mesmo número após cada `pose()`.
+- Use olhos brancos em pelagem escura. Os olhos `dot` na cor da tinta desaparecem aí.
 
-**Places and props**
-- `makeStage({ sky, sun, hemi, shadow, glow })`: renderer, lights, shadows and the soft glow. Returns `{ scene, camera, sun, hemi, render }`.
-- `makeRoom(scene, {...})`: walls, plank floor, ceiling and lamps. `heat(k)` on the result lights the walls from below.
-- Night indoors: `makeStage({ sky: '#22345f', sun: 1.15, hemi: 1, ground: '#3a4f80' })`, then `stage.sun.color.set('#cfe0ff')`. Give `makeRoom` blue walls and `lamps: 0`, and let one warm thing glow. Keep the blue fairly bright, or it turns to mud on a phone. `PROPS.window` shows a day sky, so paint your own.
-- `makeStreet(scene)`: grass, a road and pavements. Light it with `makeStage({ sky: '#7cc6ff', shadow: [-24, 24, 24, -30] })`.
-- `PROPS` indoors: `desk chair bigDesk globe apple books cup backpack clock window door poster bunting shelf`. Outdoors: `house tree bush cloud`.
-- `chalkboard(...)` + `chalk(...)`: a board with chalk handwriting. `chalk` also writes shop signs inside any `paint(...)` texture. Don't use `fillText` there: the font may not be loaded yet.
+**Lugares e adereços**
+- `makeStage({ sky, sun, hemi, shadow, glow })`: renderer, luzes, sombras e brilho suave. Retorna `{ scene, camera, sun, hemi, render }`.
+- `makeRoom(scene, {...})`: paredes, piso de tábuas, teto e luminárias. `heat(k)` no resultado ilumina as paredes por baixo.
+- Noite em ambientes fechados: `makeStage({ sky: '#22345f', sun: 1.15, hemi: 1, ground: '#3a4f80' })`, depois `stage.sun.color.set('#cfe0ff')`. Dê paredes azuis e `lamps: 0` a `makeRoom`, e deixe uma coisa quente brilhar. Mantenha o azul razoavelmente claro, ou vira lama no celular. `PROPS.window` mostra céu de dia, então pinte o seu.
+- `makeStreet(scene)`: grama, rua e calçadas. Ilumine com `makeStage({ sky: '#7cc6ff', shadow: [-24, 24, 24, -30] })`.
+- `PROPS` internos: `desk chair bigDesk globe apple books cup backpack clock window door poster bunting shelf`. Externos: `house tree bush cloud`.
+- `chalkboard(...)` + `chalk(...)`: um quadro com letra de giz. `chalk` também escreve letreiros de loja dentro de qualquer textura `paint(...)`. Não use `fillText` ali: a fonte pode ainda não ter carregado.
 
-**Effects**
-- `makeLava(scene, { rings })`: cartoon lava with bubbles, ripples and its own light.
-- `makeBreakingFloor(scene, { breakAt })`: tiles that crack and fall at the time `breakAt(x, z)` gives.
-- `makeSplash`, `makePuffs`, `makePapers`: droplets, soft puffs and flying paper, each from a list of events.
+**Efeitos**
+- `makeLava(scene, { rings })`: lava de desenho com bolhas, ondas e luz própria.
+- `makeBreakingFloor(scene, { breakAt })`: ladrilhos que racham e caem no instante dado por `breakAt(x, z)`.
+- `makeSplash`, `makePuffs`, `makePapers`: gotas, pufs suaves e papel voando, cada um a partir de uma lista de eventos.
 
-**Words, camera, shapes**
-- `caption(text, { t0, t1, x, y, size, tilt })`: returns `draw(t, dx, dy)`. A big word of 7 letters fits at size 146, one of 4 at 196.
-- `onScreen(camera, x, y, z)`: where a 3D point is in pixels, to pin a small word to someone.
-- `track(t, [[time, value], ...])`: a smooth curve through keys, for cameras and anything else.
-- `clamp lerp smooth easeOut back wobble rng`: the maths. `back(k)` overshoots and settles, `wobble(secondsSinceHit)` is the shake after an impact.
-- `block(w, h, d, {...})` + `plastic(colour)` + `add(parent, geometry, colour, x, y, z)`: build your own props the same way as the rest.
+**Palavras, câmera, formas**
+- `caption(text, { t0, t1, x, y, size, tilt })`: retorna `draw(t, dx, dy)`. Uma palavra grande de 7 letras cabe em size 146, uma de 4 em 196.
+- `onScreen(camera, x, y, z)`: onde um ponto 3D cai em pixels, para fixar uma palavrinha em alguém.
+- `track(t, [[time, value], ...])`: curva suave por pontos-chave, para câmeras e qualquer outra coisa.
+- `clamp lerp smooth easeOut back wobble rng`: a matemática. `back(k)` passa do ponto e acomoda, `wobble(secondsSinceHit)` é o tremor após um impacto.
+- `block(w, h, d, {...})` + `plastic(colour)` + `add(parent, geometry, colour, x, y, z)`: monte seus próprios adereços do mesmo jeito que o resto.
 
-## What makes the style
-- **Blocks with soft edges.** Every body part is one rounded block with a flared cuff or hem. Elbows and knees bend, but only a little.
-- **Faces do the acting.** Two tall oval eyes, thin brows and a small mouth, drawn flat on a round head. Change the face on every beat.
-- **Big clear poses.** Arms up, legs split, whole-body lean. Squash on landings, overshoot on the way up. Nobody stands still: the crowd bounces and yells at its own speed.
-- **Bright and clean.** Cream walls, one saturated colour per shirt, soft shadows, a glow only on things that really shine.
-- **Wide lens, close to the hero.** Back away in front of a runner and tilt up with a jump.
-- **One or two words at a time**, white with a dark round outline, where they don't cover a face.
+## O que faz o estilo
+- **Blocos com cantos macios.** Cada parte do corpo é um bloco arredondado com punho ou barra alargada. Cotovelos e joelhos dobram, mas só um pouco.
+- **Os rostos fazem a atuação.** Dois olhos ovais altos, sobrancelhas finas e uma boca pequena, desenhados chapados numa cabeça redonda. Troque o rosto a cada beat.
+- **Poses grandes e claras.** Braços para cima, pernas abertas, corpo todo inclinado. Esmague no pouso, passe do ponto na subida. Ninguém fica parado: a plateia quica e grita no próprio ritmo.
+- **Claro e limpo.** Paredes creme, uma cor saturada por camiseta, sombras suaves, brilho só no que realmente reluz.
+- **Lente aberta, perto do herói.** Recue na frente de quem corre e incline para cima com o salto.
+- **Uma ou duas palavras por vez**, brancas com contorno redondo escuro, onde não cubram um rosto.
 
-## Taste
-- One silly problem, one hero, one payoff. It should be clear with the sound off.
-- Silly, never scary. When someone loses, they pop into blocks and say `oof`.
-- Design your own characters. Don't use Roblox's logo, faces, avatars or game names, or another creator's characters.
-- Named after the look of Roblox games; not affiliated with Roblox Corporation.
+## Gosto
+- Um problema bobo, um herói, um payoff. Tem de ficar claro sem som.
+- Bobo, nunca assustador. Quando alguém perde, se desfaz em blocos e diz `ai!`.
+- Crie seus próprios personagens. Não use logo, rostos, avatares ou nomes de jogos da Roblox, nem personagens de outro criador.
+- Nomeado a partir do visual dos jogos Roblox; sem afiliação com a Roblox Corporation.

@@ -1,48 +1,48 @@
 ---
 name: minecraft
-description: Makes a Minecraft-style blocky voxel animation for a reel. A cottage builds itself block by block on a grassy hill, about 165 blocks dropping in with a bounce, then the chimney slams in with a puff of dust, the windows light up warm, smoke rises and a big pixel-font word lands. Procedural 16x16 pixel textures, blocky trees and flat blocky clouds, rendered with three.js. Use when the user runs /minecraft or asks for a Minecraft-style, voxel or blocky animation, or a build-it-block-by-block visual.
+description: Cria uma animação voxel em blocos no estilo Minecraft para um reel, com legendas em português do Brasil. Uma cabana se constrói bloco a bloco numa colina gramada, cerca de 165 blocos caem com quique, depois a chaminé encaixa com uma nuvem de poeira, as janelas acendem quentes, sobe fumaça e uma palavra grande em fonte pixel aparece. Texturas procedurais 16x16, árvores em blocos e nuvens planas em blocos, renderizadas com three.js. Use quando o usuário executar /minecraft ou pedir uma animação no estilo Minecraft, voxel ou em blocos, ou um visual de construção bloco a bloco.
 ---
 
 # /minecraft
 
 ```
 ┌──────────────────────┐
-│ ▀▀▀  ▀▀▀▀   ▀▀       │  flat blocky clouds
-│      home.           │  pixel-font caption (line two slams in)
-│        ▄█▄  ▓        │  the chimney lands last, smoke puffs
-│      ▄█████▄         │  stepped roof, plank walls, log corners
-│ ▓▓   █ ▣ ▣ █   ▓▓    │  the windows light up warm
-│ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒   │  terraced grass hill, flowers, trees
+│ ▀▀▀  ▀▀▀▀   ▀▀       │  nuvens planas em blocos
+│      casa.           │  legenda em fonte pixel (a segunda encaixa com força)
+│        ▄█▄  ▓        │  a chaminé cai por último, saem pufs de fumaça
+│      ▄█████▄         │  telhado escalonado, paredes de tábuas, cantos de tronco
+│ ▓▓   █ ▣ ▣ █   ▓▓    │  as janelas acendem quentes
+│ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒   │  colina de grama em degraus, flores, árvores
 └──────────────────────┘
 ```
 
-## First use
-This skill's folder is the "Base directory" Claude Code shows when it loads it.
+## Primeiro uso
+A pasta desta skill é o "Base directory" que o Claude Code mostra ao carregá-la.
 ```bash
 SKILL_DIR="<base directory of this skill>"
 KIT=$(python3 -c 'import os,sys;print(os.path.realpath(os.path.join(sys.argv[1],"..","..","kit")))' "$SKILL_DIR")
 [ -s "$KIT/vendor/gsap.min.js" ] && [ -d "$KIT/node_modules/three" ] || bash "$KIT/setup.sh"
 ```
-Needs ffmpeg and Node.
+No Windows, execute a instalação com `powershell -ExecutionPolicy Bypass -File ...\kit\setup.ps1`; em sistemas Unix, use `./install.sh`. Precisa de ffmpeg e Node.
 
-## Steps
-1. **Words.** A short build line and a one-word payoff ("block by block" / "home."). Lowercase works best in the pixel font.
-2. **Spec.** Write `<name>.minecraft.json` (below).
-3. **Build.** Run `python3 "$SKILL_DIR/build.py" <spec.json>`. It takes about 1.5 minutes (WebGL in headless Chrome). Add `--snap 2.9` for a quick PNG.
-4. **Check** the sheet: the house sits inside the red frame and the last frames show the lit windows and smoke.
-5. **Hand over** the mp4 path.
+## Passos
+1. **Palavras.** Uma frase curta de construção e uma palavra de payoff ("bloco a bloco" / "casa."). Minúsculas funcionam melhor na fonte pixel.
+2. **Spec.** Escreva `<name>.minecraft.json` (abaixo).
+3. **Build.** Execute `python3 "$SKILL_DIR/build.py" <spec.json>`. Leva cerca de 1,5 minuto (WebGL no Chrome headless). Adicione `--snap 2.9` para um PNG rápido.
+4. **Confira** a folha: a casa fica dentro da moldura vermelha e os últimos quadros mostram as janelas acesas e a fumaça.
+5. **Entregue** o caminho do mp4.
 
 ## Spec
 ```json
-{"lines": ["block by block", "home."]}
+{"lines": ["bloco a bloco", "casa."]}
 ```
-- **`lines`**: line one drops in letter by letter at 0.3 s and fades at 2.6 s. Line two slams in with the chimney at 2.7 s. Keep line one under ~17 characters and line two under ~9.
-- **`hold`** (optional): extra seconds at the end. **`out`** (optional): the output path.
+- **`lines`**: a primeira cai letra por letra a partir de 0,3 s e sai em fade em 2,6 s. A segunda encaixa com força junto com a chaminé em 2,7 s. Mantenha a primeira abaixo de ~17 caracteres e a segunda abaixo de ~9.
+- **`hold`** (opcional): segundos extras no fim. **`out`** (opcional): caminho de saída.
 
-## Make another build
-The cottage is a list of blocks with a drop time each. To build something else (a tower, a portal, a ship), copy `template.html` next to the spec, set `"template": "my-build.html"`, and change the block list: keep the order foundation, walls, roof, last block, and keep each block's position and scale a function of time only, so the video can be rendered from any frame.
+## Fazer outra construção
+A cabana é uma lista de blocos, cada um com seu instante de queda. Para construir outra coisa (uma torre, um portal, um navio), copie `template.html` ao lado da spec, defina `"template": "my-build.html"` e mude a lista de blocos: mantenha a ordem fundação, paredes, telhado, último bloco, e mantenha a posição e a escala de cada bloco como função apenas do tempo, para que o vídeo possa ser renderizado a partir de qualquer quadro.
 
-## Taste
-- One satisfying build with one payoff, not a whole world.
-- Every texture is drawn in code on a 16x16 canvas with nearest-neighbour filtering. Don't use Mojang's textures, logos or characters.
-- Named after the look of Minecraft; not affiliated with Mojang or Microsoft.
+## Gosto
+- Uma construção satisfatória com um payoff, não um mundo inteiro.
+- Toda textura é desenhada em código num canvas 16x16 com filtragem nearest-neighbour. Não use texturas, logos ou personagens da Mojang.
+- Nomeado a partir do visual de Minecraft; sem afiliação com Mojang ou Microsoft.

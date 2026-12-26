@@ -1,76 +1,76 @@
 ---
 name: anthropic
-description: Makes a quiet, film-like "locked horizon" animation for a reel, in the style of Anthropic's launch films. One curved horizon stays on exactly the same pixels while whole worlds hard-cut around it and a tiny traveller keeps walking at the same speed, then a white serif title settles on the curve. The built-in scene is "Every horizon humans have crossed": savanna, night steppe, sea, desert, polar ice, Earth from orbit, the Moon, Mars, "Keep going". Every world is a procedural shader that looks like a photograph, with no images or footage. Use when the user runs /anthropic or asks for an Anthropic-style launch film, a horizon match-cut, or calm cinematic worlds cutting around one line.
+description: Cria uma animação serena e cinematográfica de "horizonte travado" para um reel, no estilo dos filmes de lançamento da Anthropic, com legendas e título em português do Brasil. Um único horizonte curvo permanece nos mesmos pixels enquanto mundos inteiros cortam seco ao redor dele e um pequeno viajante segue andando na mesma velocidade; depois, um título branco em serifa se acomoda sobre a curva. A cena embutida é "Siga em frente": savana, estepe noturna, mar, deserto, gelo polar, Terra vista da órbita, Lua, Marte, "Siga em frente". Cada mundo é um shader procedural com aparência de fotografia, sem imagens nem filmagens. Use quando o usuário executar /anthropic ou pedir um filme de lançamento no estilo Anthropic, um match-cut de horizonte ou mundos cinematográficos calmos cortando ao redor de uma linha.
 ---
 
 # /anthropic
 
 ```
 ┌──────────────────────┐
-│                      │  a big quiet sky, one photo per world
+│                      │  um céu grande e quieto, uma foto por mundo
 │                      │
 │                      │
-│      Keep going      │  white serif title, sitting on the curve
-│     __..----..▟▙     │  the tiny traveller, always heading right
-│ _.-'          '-._   │  THE horizon: same pixels in every world
-│ ░░▒▒░░▒▒▓▓▒▒░░▒▒░░   │  sea, sand, snow, craters: all shaders
+│      Siga em frente  │  título branco em serifa, apoiado na curva
+│     __..----..▟▙     │  o pequeno viajante, sempre rumo à direita
+│ _.-'          '-._   │  O horizonte: mesmos pixels em todos os mundos
+│ ░░▒▒░░▒▒▓▓▒▒░░▒▒░░   │  mar, areia, neve, crateras: tudo shader
 │ ▒▒░░▒▒▓▓▒▒░░▒▒▓▓▒▒   │
 └──────────────────────┘
 ```
 
-## First use
-This skill's folder is the "Base directory" Claude Code shows when it loads it.
+## Primeiro uso
+A pasta desta skill é o "Base directory" que o Claude Code mostra ao carregá-la.
 ```bash
 SKILL_DIR="<base directory of this skill>"
 KIT=$(python3 -c 'import os,sys;print(os.path.realpath(os.path.join(sys.argv[1],"..","..","kit")))' "$SKILL_DIR")
 [ -s "$KIT/vendor/gsap.min.js" ] || bash "$KIT/setup.sh"
 ```
-Needs ffmpeg and Node. The shaders are heavy: a computer with a real graphics chip renders in about 2 minutes, one without will be much slower.
+No Windows, execute a instalação com `powershell -ExecutionPolicy Bypass -File ...\kit\setup.ps1`; em sistemas Unix, use `./install.sh`. Precisa de ffmpeg e Node. Os shaders são pesados: um computador com placa gráfica de verdade renderiza em cerca de 2 minutos; sem ela, bem mais devagar.
 
-## Steps
-1. **Idea.** One sentence that gets bigger with every cut ("every horizon humans have crossed"). The worlds are the steps, the title is the point of the film.
-2. **Words.** A title of 1 to 3 words, up to ~16 characters, no full stop ("Keep going").
-3. **Spec.** Write `<name>.anthropic.json` (below).
-4. **Build.** Run `python3 "$SKILL_DIR/build.py" <spec.json>`. For quick PNGs of every world add `--snap 0.3,0.9,1.5,1.9,2.15,2.4,2.65,3.2`.
-5. **Check** the stills: you can name each world in half a second, the traveller doesn't touch the title, nothing but the horizon draws a line between ground and sky.
-6. **Hand over** the mp4 path. The film grain makes the file big (about 40 MB for 4.4 s); that's the master, Instagram squeezes it later.
+## Passos
+1. **Ideia.** Uma frase que cresce a cada corte ("todos os horizontes que a humanidade cruzou"). Os mundos são os passos; o título é o ponto do filme.
+2. **Palavras.** Um título de 1 a 3 palavras, até ~16 caracteres, sem ponto final ("Siga em frente").
+3. **Spec.** Escreva `<name>.anthropic.json` (abaixo).
+4. **Build.** Execute `python3 "$SKILL_DIR/build.py" <spec.json>`. Para PNGs rápidos de cada mundo, adicione `--snap 0.3,0.9,1.5,1.9,2.15,2.4,2.65,3.2`.
+5. **Confira** os stills: dá para nomear cada mundo em meio segundo, o viajante não encosta no título e nada além do horizonte traça a linha entre o chão e o céu.
+6. **Entregue** o caminho do mp4. O grão de filme deixa o arquivo grande (cerca de 40 MB para 4,4 s); esse é o master, o Instagram comprime depois.
 
 ## Spec
 ```json
-{"title": "Keep going", "worlds": ["savanna", "steppe", "sea", "dune", "ice", "orbit", "moon", "mars"], "grain": 1}
+{"title": "Siga em frente", "worlds": ["savanna", "steppe", "sea", "dune", "ice", "orbit", "moon", "mars"], "grain": 1}
 ```
-- **`title`**: fades in 0.13 s after the last cut and is sharp 0.3 s later.
-- **`worlds`**: 2 to 10 names in order. The last one stays on screen and holds the title, so don't end on `ice` (its sky is too pale for white text). Built in: `savanna` (two runners, an acacia and a huge sun), `steppe` (a torch rider under the Milky Way), `sea` (a sailing ship at dusk), `dune` (a camel caravan), `ice` (a skier hauling a sledge under a low white sun), `orbit` (a space station over city lights at sunrise), `moon` (a bounding astronaut, Earth in the sky), `mars` (a rover that lands in its own dust).
-- **`grain`**: film grain, 0 to 2.
-- **`hold`** (optional): extra seconds at the end. **`out`** (optional): the output path.
+- **`title`**: aparece em fade 0,13 s após o último corte e fica nítido 0,3 s depois.
+- **`worlds`**: de 2 a 10 nomes, em ordem. O último permanece na tela e sustenta o título, então não termine com `ice` (o céu é claro demais para texto branco). Embutidos: `savanna` (dois corredores, uma acácia e um sol imenso), `steppe` (um cavaleiro com tocha sob a Via Láctea), `sea` (um veleiro ao crepúsculo), `dune` (uma caravana de camelos), `ice` (um esquiador puxando um trenó sob um sol branco baixo), `orbit` (uma estação espacial sobre as luzes da cidade ao amanhecer), `moon` (um astronauta saltitante, a Terra no céu), `mars` (um rover que pousa na própria poeira).
+- **`grain`**: grão de filme, de 0 a 2.
+- **`hold`** (opcional): segundos extras no fim. **`out`** (opcional): caminho de saída.
 
-Timeline with 8 worlds: cuts at 0.60, 1.20, 1.77, 2.07, 2.30, 2.53 and 2.73 s. They speed up toward the last one. For a reel that shows only part of the clip, start at 1.6 s.
+Com 8 mundos, os cortes acontecem em 0,60, 1,20, 1,77, 2,07, 2,30, 2,53 e 2,73 s. Eles aceleram em direção ao último. Para um reel que mostra só parte do clipe, comece em 1,6 s.
 
-## Make another scene
-Copy `template.html` next to the spec and set `"template": "my-scene.html"`. The file has two parts: keep **STYLE KIT**, rewrite **SCENE** (about 15 lines: the list of worlds, `travellerX(t)`, the title).
+## Criar outra cena
+Copie `template.html` ao lado da spec e defina `"template": "my-scene.html"`. O arquivo tem duas partes: mantenha **STYLE KIT** e reescreva **SCENE** (cerca de 15 linhas: a lista de mundos, `travellerX(t)` e o título).
 
-**The kit, JavaScript**
-- `HZ`, `horizonY(x)`, `horizonTilt(x)`: the one horizon circle (y 960 in the middle, 1037 at both edges), its height and its slope at any x.
-- `WORLDS[name]`: one world: its shaders, its light (`key`), shadow, air and film grade.
-- `TRAVELLERS[name]`: `draw(g, t, x)` on a 2D canvas, plus `lean`, `sink`, `lift(t)`.
-- `shoot({world, t, x, frame, lift})`: films one frame: world, shadow, traveller, dust, film.
-- `cutTimes(names, endFrame)`: cuts that speed up, on whole frames.
-- `title(text, on)`: the serif title on the curve, `on` from 0 to 1.
-- `cap`, `blob`, `poly`, `line`, `shade`: drawing a limb, a soft shape, a hard shape, a rope, a gradient.
-- `step2`, `knee`, `leg`: feet that plant and never slide, for anything with legs.
+**O kit, JavaScript**
+- `HZ`, `horizonY(x)`, `horizonTilt(x)`: o único círculo de horizonte (y 960 ao centro, 1037 nas duas bordas), sua altura e sua inclinação em qualquer x.
+- `WORLDS[name]`: um mundo: seus shaders, sua luz (`key`), sombra, ar e correção de filme.
+- `TRAVELLERS[name]`: `draw(g, t, x)` num canvas 2D, além de `lean`, `sink`, `lift(t)`.
+- `shoot({world, t, x, frame, lift})`: filma um quadro: mundo, sombra, viajante, poeira, filme.
+- `cutTimes(names, endFrame)`: cortes que aceleram, em quadros inteiros.
+- `title(text, on)`: o título em serifa sobre a curva, `on` de 0 a 1.
+- `cap`, `blob`, `poly`, `line`, `shade`: desenhar um membro, uma forma suave, uma forma rígida, uma corda, um gradiente.
+- `step2`, `knee`, `leg`: pés que firmam no chão e não deslizam, para qualquer coisa com pernas.
 
-**The kit, GLSL** (inside a world's `look`, `map` and `over`)
-- `ink(r, g, b)`: write the colour you want to SEE (whole numbers 0 to 255), get the light that makes it. Use it for skies.
-- `ramp(x, a, b, c, d, stops)`: a 4-stop sky gradient. `along(px)`: x along the curve, y px above it.
-- `gn`, `fbm`, `ridge`, `voro`, `h1`, `h3`: noise, cells and random numbers.
-- `hit(px, angle)`: the round ground under a pixel. 70 degrees is high up, 82 is low and long.
-- `relief(h)`: real 3D bumps from the world's `map`. `sunlight(...)`: their cast shadows. `nrm`, `aim(az, el)`: surface direction, sun direction.
-- `grass(px, t, seed)`: a hillside, blade by blade, moving in the wind.
+**O kit, GLSL** (dentro de `look`, `map` e `over` de um mundo)
+- `ink(r, g, b)`: escreva a cor que quer VER (números inteiros de 0 a 255) e receba a luz que a produz. Use para os céus.
+- `ramp(x, a, b, c, d, stops)`: gradiente de céu com 4 paradas. `along(px)`: x ao longo da curva, y px acima dela.
+- `gn`, `fbm`, `ridge`, `voro`, `h1`, `h3`: ruído, células e números aleatórios.
+- `hit(px, angle)`: o chão redondo sob um pixel. 70 graus é alto e curto, 82 é baixo e longo.
+- `relief(h)`: relevo 3D real a partir do `map` do mundo. `sunlight(...)`: as sombras projetadas dele. `nrm`, `aim(az, el)`: direção da superfície, direção do sol.
+- `grass(px, t, seed)`: uma encosta, lâmina por lâmina, balançando ao vento.
 
-**A new world** needs a `sky` and a `ground`. The kit draws the line between them, so a world can't move it:
+**Um novo mundo** precisa de um `sky` e um `ground`. O kit desenha a linha entre eles, então um mundo não pode movê-la:
 ```js
 WORLDS.salt = { traveller: 'caravan', deep: .004,
-  key: { from: [-.8, -.6], wrap: 4, hard: 1.5, sun: [1.6, 1.2, .9], amb: [.12, .12, .14] },     // from: towards the sun, y up is negative
+  key: { from: [-.8, -.6], wrap: 4, hard: 1.5, sun: [1.6, 1.2, .9], amb: [.12, .12, .14] },     // from: em direção ao sol, y para cima é negativo
   shadow: { dir: [.95, .1], len: 2, dark: .9, tint: [.4, .45, .55] }, grade: { con: .3, vig: .55 },
   map: `float relief0(vec2 g, inout float m){ vec3 v = voro(g * vec2(26., 34.) + .3 * gn(g * 30.), 3.); return .0016 * smoothstep(.10, .0, v.y) + .0004 * fbm(g * 200., 3) - .003; }`,
   look: `
@@ -79,15 +79,15 @@ WORLDS.salt = { traveller: 'caravan', deep: .004,
     vec3 c = vec3(.8, .76, .72) * (vec3(1.8, 1.35, 1.) * max(dot(n, L), 0.) * lit + vec3(.2, .23, .3) * t.ao);
     return mix(c, ink(230,186,148), .4 * exp(along(px).y / 70.)); }` };
 ```
-Add it before the SCENE part and put `"salt"` in the spec. Optional: `map` (relief, heights at or below 0, `deep` is the lowest), `over` (what moves in front: dust, snow, light), `live: 4` (redraw the ground every frame, for water and grass), `edge` (0 to 1 px: trims a very bright ground whose glow makes the line look a hair too high).
+Adicione antes da parte SCENE e coloque `"salt"` na spec. Opcionais: `map` (relevo, alturas iguais ou abaixo de 0, `deep` é o mais baixo), `over` (o que passa na frente: poeira, neve, luz), `live: 4` (redesenha o chão a cada quadro, para água e grama), `edge` (de 0 a 1 px: apara um chão muito brilhante cujo brilho faz a linha parecer um fio mais alta).
 
-Give every world a clear tone step at the line, all the way across: far water and far snow go blue-grey, never the colour of the sky. If the edge fades out, the eye jumps to the next wave or ridge and the horizon seems to wobble on the cut.
+Dê a cada mundo um degrau de tom claro na linha, do começo ao fim: água e neve ao longe ficam azul-acinzentadas, nunca da cor do céu. Se a borda desaparecer, o olho salta para a próxima onda ou crista e o horizonte parece oscilar no corte.
 
-## Taste
-- **The horizon never moves.** No camera move, no zoom, no shake, no bumps on the silhouette. Anything that breaks the line breaks the film.
-- **The traveller is one journey.** Same place, same speed and the same size (about 100 px) across every cut. Only who it is changes.
-- Light first: pick where the sun is, then give the ground, the traveller and the shadow the same sun. Travellers are nearly silhouettes; bright, colourful ones look like stickers.
-- Let neighbours contrast: warm then cold, bright then black.
-- Haze at the horizon, soft focus at the bottom, a gentle vignette, a little grain. No lens flare streaks, no purple gradients.
-- One title, once. Hard cuts only, never a fade between worlds.
-- No real logos, names or people. Named after the look of Anthropic's launch films; not affiliated with or endorsed by Anthropic.
+## Gosto
+- **O horizonte nunca se move.** Sem movimento de câmera, zoom, tremor ou saliências na silhueta. Qualquer coisa que quebre a linha quebra o filme.
+- **O viajante é uma única jornada.** Mesmo lugar, mesma velocidade e mesmo tamanho (cerca de 100 px) em todos os cortes. Só muda quem ele é.
+- Primeiro a luz: escolha onde está o sol e depois dê ao chão, ao viajante e à sombra o mesmo sol. Os viajantes são quase silhuetas; coloridos e brilhantes parecem adesivos.
+- Deixe vizinhos contrastarem: quente e depois frio, claro e depois escuro.
+- Névoa no horizonte, foco suave embaixo, vinheta discreta, um pouco de grão. Sem raios de lente nem gradientes roxos.
+- Um título, uma vez só. Apenas cortes secos, nunca fade entre mundos.
+- Sem logos, nomes ou pessoas reais. Nomeado a partir do visual dos filmes de lançamento da Anthropic; sem afiliação ou endosso da Anthropic.

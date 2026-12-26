@@ -23,8 +23,8 @@ A pasta deste skill é o "Base directory" que o Claude Code mostra ao carregá-l
 SKILL_DIR="<base directory of this skill>"
 KIT=$(python3 -c 'import os,sys;print(os.path.realpath(os.path.join(sys.argv[1],"..","..","kit")))' "$SKILL_DIR")
 [ -d "$KIT/node_modules/playwright" ] || bash "$KIT/setup.sh"
-[ -x "$KIT/.venv/bin/python" ] && [ -d "$KIT/models" ] || bash "$KIT/setup.sh" --voice   # tempos de palavras + voz gratuita, ~600 MB uma vez
-PY="$KIT/.venv/bin/python"
+PY="$KIT/.venv/bin/python"; [ -x "$PY" ] || PY="$KIT/.venv/Scripts/python.exe"
+[ -x "$PY" ] && [ -d "$KIT/models" ] || { if [ -x "$KIT/.venv/Scripts/python.exe" ]; then powershell -ExecutionPolicy Bypass -File "$KIT/setup.ps1" -Voice; else bash "$KIT/setup.sh" --voice; fi; }   # tempos de palavras + voz gratuita, ~600 MB uma vez
 ```
 Precisa de ffmpeg, Node e Python 3.9+; para a voz e o alinhamento, Python 3.10 a 3.13. No macOS/Linux, `./install.sh --voice` baixa os modelos de voz e alinhamento (cerca de 600 MB, uma única vez); se o `python3` nativo do macOS for 3.9, instale `brew install python@3.12`. Renderiza com WebGL no Chrome headless: cerca de 0,2 a 0,5 s por frame num Mac, alguns minutos por curto. Em máquinas sem GPU aproveitável, defina `GL=swiftshader` (muito mais lento).
 

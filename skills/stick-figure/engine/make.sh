@@ -14,7 +14,8 @@ DIR="$(cd "${1:?usage: make.sh <reel-folder> [kokoro|elevenlabs|file]}" && pwd)"
 VOICE="${2:-keep}"
 WORKERS="${WORKERS:-4}"
 PY="$KIT/.venv/bin/python"
-[ -x "$PY" ] || { echo "the voice tools aren't set up: run  bash $KIT/setup.sh --voice"; exit 1; }
+[ -x "$PY" ] || PY="$KIT/.venv/Scripts/python.exe"   # Windows venv layout
+[ -x "$PY" ] || { echo "the voice tools aren't set up: run  bash $KIT/setup.sh --voice  (or powershell -File $KIT/setup.ps1 -Voice)"; exit 1; }
 export NODE_PATH="$KIT/node_modules"
 NAME="$(basename "$DIR")"
 cd "$DIR"; mkdir -p audio
@@ -47,7 +48,11 @@ if [ "${AUDIO_ONLY:-0}" != "1" ] || [ ! -f silent.mp4 ]; then
   done
   for p in "${pids[@]}"; do wait "$p"; done
   [ "$(ls seg/shot_??.mp4 | wc -l)" -eq "$N" ] || { echo "a shot failed to render, see $DIR/seg/log*.txt"; exit 1; }
-  for f in seg/shot_??.mp4; do echo "file '$PWD/$f'"; done > seg/list.txt
+  # Windows ffmpeg needs a drive path, not Git Bash's /c/... or /tmp/... $PWD
+  case "$(uname -s)" in
+    MINGW*|MSYS*|CYGWIN*) DIR_WIN="$(cygpath -w "$DIR")"; for f in seg/shot_??.mp4; do echo "file '${DIR_WIN}\\${f//\//\\}'"; done > seg/list.txt ;;
+    *) for f in seg/shot_??.mp4; do echo "file '$PWD/$f'"; done > seg/list.txt ;;
+  esac
   ffmpeg -v error -y -f concat -safe 0 -i seg/list.txt -c copy silent.mp4
 fi
 

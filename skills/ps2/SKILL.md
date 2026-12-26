@@ -1,124 +1,124 @@
 ---
 name: ps2
-description: Makes a PlayStation-2-era game scene for a reel, like an open-world game from 2001 to 2005 on an old TV. Soft low-resolution 3D, low-poly people and cars with painted textures, neon on wet streets, thick night fog, interlace lines and a game HUD (radar, wanted stars, a button prompt, a big gold title). The built-in scene is a police chase - a grandma in a beige sedan drifts round a corner, two police cars miss it and plough into a fruit stall, MISSION PASSED. Use when the user runs /ps2 or asks for a PS2-style, early-2000s game, sixth-generation console, "wanted level" or "mission passed" animation.
+description: Cria uma cena de jogo era PlayStation 2 para um reel, como um jogo de mundo aberto de 2001 a 2005 numa TV antiga, com HUD e títulos em português do Brasil. 3D macio de baixa resolução, pessoas e carros low-poly com texturas pintadas, neon em ruas molhadas, neblina noturna densa, linhas entrelaçadas e HUD de jogo (radar, estrelas de procurado, aviso de botão e um título dourado grande). A cena embutida é uma perseguição policial: uma vovó num sedã bege derrapa na curva, dois carros de polícia erram e batem numa banca de frutas, MISSÃO CUMPRIDA. Use quando o usuário executar /ps2 ou pedir uma animação estilo PS2, jogo do início dos anos 2000, console de sexta geração, "nível de procurado" ou "missão cumprida".
 ---
 
 # /ps2
 
 ```
 ┌──────────────────────┐
-│ HOTEL      ★ ★ ★ ☆ ☆ │  wanted stars light up one by one
-│  ▓▓  MISSION PASSED  │  gold title slams in at the payoff
-│  ▓▓ home before bingo│  small serif line under it
-│    ▟█▙  ▁▟▤●▤▙▁      │  police behind, groceries on the roof
-│   ▐◙██▌▐█(◉‿◉)█▌     │  she is at the wheel, very focused
-│ (◎)  Press ✕ to drift│  radar, button prompt
-│ ░░▒▒░░ wet road ░▒░░ │  neon and headlights in the puddles
+│ HOTEL      ★ ★ ★ ☆ ☆ │  estrelas de procurado acendem uma a uma
+│  ▓▓  MISSÃO CUMPRIDA │  título dourado encaixa no payoff
+│  ▓▓ em casa antes do bingo │  linha pequena em serifa abaixo
+│    ▟█▙  ▁▟▤●▤▙▁      │  polícia atrás, compras no teto
+│   ▐◙██▌▐█(◉‿◉)█▌     │  ela ao volante, muito concentrada
+│ (◎)  Aperte ✕ para derrapar │  radar, aviso de botão
+│ ░░▒▒░░ rua molhada ░▒░░ │  neon e faróis refletidos nas poças
 └──────────────────────┘
 ```
 
-## First use
-This skill's folder is the "Base directory" Claude Code shows when it loads it.
+## Primeiro uso
+A pasta desta skill é o "Base directory" que o Claude Code mostra ao carregá-la.
 ```bash
 SKILL_DIR="<base directory of this skill>"
 KIT=$(python3 -c 'import os,sys;print(os.path.realpath(os.path.join(sys.argv[1],"..","..","kit")))' "$SKILL_DIR")
 [ -s "$KIT/vendor/gsap.min.js" ] && [ -d "$KIT/node_modules/three" ] || bash "$KIT/setup.sh"
 ```
-Needs ffmpeg and Node.
+No Windows, execute a instalação com `powershell -ExecutionPolicy Bypass -File ...\kit\setup.ps1`; em sistemas Unix, use `./install.sh`. Precisa de ffmpeg e Node.
 
-## Steps
-1. **Words.** A big title that sounds like a game ("MISSION PASSED") and a small line that makes it funny ("home before bingo"). The prompt tells the viewer what is about to happen.
-2. **Spec.** Write `<name>.ps2.json` (below).
-3. **Build.** Run `python3 "$SKILL_DIR/build.py" <spec.json>`. It takes about 2 minutes (WebGL in headless Chrome). Add `--snap 1.7,2.5,3.4` for quick PNGs.
-4. **Check** the sheet: she can be seen through the windscreen, both police cars are in the crash, and the title is inside the red frame.
-5. **Hand over** the mp4 path.
+## Passos
+1. **Palavras.** Um título grande que pareça de jogo ("MISSÃO CUMPRIDA") e uma linha pequena que faça a graça ("em casa antes do bingo"). O aviso de botão conta ao espectador o que está prestes a acontecer.
+2. **Spec.** Escreva `<name>.ps2.json` (abaixo).
+3. **Build.** Execute `python3 "$SKILL_DIR/build.py" <spec.json>`. Leva cerca de 2 minutos (WebGL no Chrome headless). Adicione `--snap 1.7,2.5,3.4` para PNGs rápidos.
+4. **Confira** a folha: dá para vê-la pelo para-brisa, os dois carros de polícia estão na batida e o título fica dentro da moldura vermelha.
+5. **Entregue** o caminho do mp4.
 
 ## Spec
 ```json
-{"title": "MISSION PASSED", "sub": "home before bingo", "prompt": "Press ✕ to drift", "plate": "NANA", "car": "#d8c49a", "cardigan": "#e0568c", "stars": 5}
+{"title": "MISSÃO CUMPRIDA", "sub": "em casa antes do bingo", "prompt": "Aperte ✕ para derrapar", "plate": "VOVÓ", "car": "#d8c49a", "cardigan": "#e0568c", "stars": 5}
 ```
-- **`title`**: the gold line, up to 16 characters. **`sub`**: the line under it, up to 26.
-- **`prompt`**: up to 22 characters, with one of ✕ ○ □ △ drawn as a round button. Long lines shrink to fit.
-- **`plate`**: her number plate, up to 7 characters. **`car`**, **`cardigan`**: colours like `#d8c49a`.
-- **`stars`**: how many wanted stars light up, 1 to 5.
-- **`hold`** (optional): extra seconds at the end. **`out`** (optional): the output path.
+- **`title`**: a linha dourada, até 16 caracteres. **`sub`**: a linha abaixo, até 26.
+- **`prompt`**: até 22 caracteres, com um de ✕ ○ □ △ desenhado como botão redondo. Linhas longas encolhem para caber.
+- **`plate`**: a placa do carro dela, até 7 caracteres. **`car`**, **`cardigan`**: cores como `#d8c49a`.
+- **`stars`**: quantas estrelas de procurado acendem, de 1 a 5.
+- **`hold`** (opcional): segundos extras no fim. **`out`** (opcional): caminho de saída.
 
-Timeline: the chase (0–2.2 s, a police car bumps her at 1.72 s), the handbrake (2.22 s), sideways (about 2.5 s), the first police car hits the stall (2.76 s), the second (2.92 s), the title (2.97 s), the small line (3.05 s), the stars go out one by one (3.4–3.8 s). For a reel that shows only part of it, start at 1.6 s.
+Linha do tempo: a perseguição (0–2,2 s, um carro de polícia bate nela em 1,72 s), o freio de mão (2,22 s), o deslize lateral (por volta de 2,5 s), o primeiro policial atinge a banca (2,76 s), o segundo (2,92 s), o título (2,97 s), a linha pequena (3,05 s), as estrelas se apagam uma a uma (3,4–3,8 s). Para um reel que mostra só parte do clipe, comece em 1,6 s.
 
-## Make another scene
-`template.html` has two marked parts. Copy it next to the spec, set `"template": "my-scene.html"`, keep everything up to `END OF THE STYLE KIT`, replace what is under `SCENE`, and leave the closing `</script></div></body></html>` lines at the very end. Metres, +y up, people and cars face +z.
+## Fazer outra cena
+`template.html` tem duas partes marcadas. Copie-o ao lado da spec, defina `"template": "my-scene.html"`, mantenha tudo até `END OF THE STYLE KIT`, substitua o que está sob `SCENE` e deixe as linhas finais de fechamento `</script></div></body></html>` no fim. Metros, +y para cima, pessoas e carros olhando para +z.
 
-A scene is always the same few pieces:
+Uma cena é sempre as mesmas poucas peças:
 ```js
 const stage = new Stage($('c')), scene = stage.scene, LAMPS = [];
-mood({}); nightSky(scene);                                    // before anything that bakes light
-streetLamp(scene, LAMPS, -4, 2);                              // lamps and neon first, then buildings and ground
+mood({}); nightSky(scene);                                    // antes de qualquer coisa que assa luz
+streetLamp(scene, LAMPS, -4, 2);                              // primeiro lampiões e neon, depois prédios e chão
 const wet = tex(256, 256, (g) => { rect(g, 0, 0, 256, 256, '#5c5a72'); speckle(g, 0, 0, 256, 256, 4000); });
 const road = new Build().quad([-40,0,20],[40,0,20],[40,0,-5],[-40,0,-5],40,14).mesh(wetMat(stage, wet), scene, { lamps: LAMPS });
-stage.dry.push(road);                                         // ground never mirrors itself
+stage.dry.push(road);                                         // o chão nunca reflete a si mesmo
 const guy = person({ top: '#c0a050', moods: ['calm', 'shock'] }, scene);
-function pose(t) {                                            // place everything from t alone
+function pose(t) {                                            // posiciona tudo a partir de t sozinho
   lampsNear(LAMPS, 0, 0); guy.setMood(t > 2 ? 'shock' : 'calm'); POSE.idle(guy, t);
   const C = stage.cam; C.position.set(.5 * t - 1, 1.3, 5); C.lookAt(0, 1.2, 0); C.fov = 46; C.updateProjectionMatrix();
 }
-function renderAt(t) { stage.render(t, pose, { ghost: .24, back: 1 / 45 }); /* then the HUD */ }
+function renderAt(t) { stage.render(t, pose, { ghost: .24, back: 1 / 45 }); /* depois o HUD */ }
 window.addEventListener('hf-seek', (e) => renderAt(e.detail.time)); renderAt(window.__hfThreeTime || 0);
 ```
 
-The kit. Each function has its full options in a comment above it in the template.
+O kit. Cada função tem suas opções completas num comentário acima dela no template.
 
-Time
-- `kf(t, [[time, value, ease]])`: keyframes; ease is `s` smooth (default), `l` linear, `in`, `out`, `back`.
-- `travel(t, [[time, speed]])`: distance covered, for anything that drives or rolls.
-- `ring(t, t0, freq, damp)`: a spring that shakes after a hit at `t0`. `wob(t, a, b, c)`: hand-held shake.
-- `smooth(a, b, x)`, `lerp`, `clamp`, `mod`: the usual. `hash(a, b)`: a fixed random number, safe at any time.
-- `rnd()`, `rr(a, b)`, `pick(list)`: seeded random, only while building the scene.
+Tempo
+- `kf(t, [[time, value, ease]])`: keyframes; ease é `s` suave (padrão), `l` linear, `in`, `out`, `back`.
+- `travel(t, [[time, speed]])`: distância percorrida, para qualquer coisa que dirige ou rola.
+- `ring(t, t0, freq, damp)`: mola que treme após um impacto em `t0`. `wob(t, a, b, c)`: tremor de câmera na mão.
+- `smooth(a, b, x)`, `lerp`, `clamp`, `mod`: as usuais. `hash(a, b)`: número aleatório fixo, seguro em qualquer instante.
+- `rnd()`, `rr(a, b)`, `pick(list)`: aleatório com seed, só durante a montagem da cena.
 
-Paint and materials
-- `tex(w, h, (g) => ...)`: a canvas texture. `rect`, `speckle`, `grime`, `shade`, `blot` fill it and `words(g, text, x, y, size, colour)` writes on it.
-- `KNIT`, `CLOTH`: ready textures for clothes.
-- `mat({map, tint, glow, env, unlit, alpha})`: the one material, lit per vertex. `env` is chrome, `unlit` is for signs, `alpha` is `cut`, `blend` or `add`.
-- `wetMat(stage, map, {metres, wet})`: ground that mirrors what stands on it.
+Pintura e materiais
+- `tex(w, h, (g) => ...)`: uma textura de canvas. `rect`, `speckle`, `grime`, `shade`, `blot` a preenchem e `words(g, text, x, y, size, colour)` escreve nela.
+- `KNIT`, `CLOTH`: texturas prontas para roupas.
+- `mat({map, tint, glow, env, unlit, alpha})`: o material único, iluminado por vértice. `env` é cromo, `unlit` é para letreiros, `alpha` é `cut`, `blend` ou `add`.
+- `wetMat(stage, map, {metres, wet})`: chão que reflete o que está sobre ele.
 
-Light
-- `mood({sky, ground, key, keyDir, fog, fogRange, fill})`: the level's light and fog. Call it first; `mood({})` is this night.
-- `lampsNear(lamps, x, z)`: lights the moving things from the 8 nearest lamps. Every frame.
-- `flashLight(i, x, y, z, range, r, g, b)`: 6 moving lights (`i` 0 to 5), for sirens and headlights.
+Luz
+- `mood({sky, ground, key, keyDir, fog, fogRange, fill})`: a luz e a neblina do nível. Chame primeiro; `mood({})` é esta noite.
+- `lampsNear(lamps, x, z)`: ilumina os objetos em movimento com as 8 lâmpadas mais próximas. A cada quadro.
+- `flashLight(i, x, y, z, range, r, g, b)`: 6 luzes móveis (`i` de 0 a 5), para sirenes e faróis.
 
-Models
-- `new Build()`: chain `.at(x, y, z, rx, ry, rz)` and `.ink(colour)`, then `.box(w, h, d, x, y, z)`, `.quad(a, b, c, d, nu, nv)`, `.tube(r0, r1, height)`, `.ball(rx, ry, rz)`, `.beam(from, to, width)`, `.loft(rings)`, `.tri`; finish with `.mesh(material, parent, {crease, lamps})`.
-- With `lamps` the light is baked in and the model can't move. Leave it out for anything that moves.
-- `group(parent, x, y, z)`: an empty to move things together.
+Modelos
+- `new Build()`: encadeie `.at(x, y, z, rx, ry, rz)` e `.ink(colour)`, depois `.box(w, h, d, x, y, z)`, `.quad(a, b, c, d, nu, nv)`, `.tube(r0, r1, height)`, `.ball(rx, ry, rz)`, `.beam(from, to, width)`, `.loft(rings)`, `.tri`; finalize com `.mesh(material, parent, {crease, lamps})`.
+- Com `lamps` a luz é assada no modelo e ele não pode se mover. Omita para qualquer coisa que se move.
+- `group(parent, x, y, z)`: um vazio para mover peças juntas.
 
-People and cars
-- `person({skin, hair, style, glasses, old, top, topTex, pants, head, moods, seated}, parent)`: a person with joints. `setMood('calm')` (or `focus`, `grit`, `smug`, `shock`; list them in `moods`), `reach('L', x, y, z)` puts a hand somewhere.
-- `POSE.idle`, `POSE.walk`, `POSE.cheer`, `POSE.panic` `(person, t, offset)`: whole-body moves, every frame.
-- `car({paint, shine, police, plate, trim, lights, dirt}, parent)`: `spin(angle)`, `steer(angle)`, `lean(pitch, roll, lift)`; `seat.L` holds a `seated` person, `rack` is the roof.
-- `carGlow(car, sprites, {flash: [red, blue], brake})`: headlight glare, brake lights, siren.
+Pessoas e carros
+- `person({skin, hair, style, glasses, old, top, topTex, pants, head, moods, seated}, parent)`: uma pessoa com articulações. `setMood('calm')` (ou `focus`, `grit`, `smug`, `shock`; liste em `moods`), `reach('L', x, y, z)` coloca uma mão em algum ponto.
+- `POSE.idle`, `POSE.walk`, `POSE.cheer`, `POSE.panic` `(person, t, offset)`: movimentos do corpo inteiro, a cada quadro.
+- `car({paint, shine, police, plate, trim, lights, dirt}, parent)`: `spin(angle)`, `steer(angle)`, `lean(pitch, roll, lift)`; `seat.L` guarda uma pessoa `seated`, `rack` é o teto.
+- `carGlow(car, sprites, {flash: [red, blue], brake})`: clarão dos faróis, lanternas de freio e sirene.
 
-City
-- `nightSky(parent)`: sky, stars, moon and a far skyline.
-- `building(parent, lamps, x, z, w, d, h, wall, {s: [shop, shop]}, {faces: 's'})`: a block centred on x, z with shops on the sides you name (`n` -z, `s` +z, `e` +x, `w` -x).
-- `wallTex('brick' or 'panel', base, trim)`: the upstairs wall. `shopTex(name, 'glass' or 'shutter', base, light, neon)`: a shop front.
-- `neon(parent, lamps, text, x, y, z, w, h, 0xff3d6e, {face: 'z', vertical, range, power})`: a lit sign that also lights the street.
-- `streetLamp(parent, lamps, x, z, turn)`: a sodium lamp. `lampGlow(lamps, sprites)`: the glow round each one, every frame.
+Cidade
+- `nightSky(parent)`: céu, estrelas, lua e skyline distante.
+- `building(parent, lamps, x, z, w, d, h, wall, {s: [shop, shop]}, {faces: 's'})`: um bloco centrado em x, z com lojas nos lados que você indicar (`n` -z, `s` +z, `e` +x, `w` -x).
+- `wallTex('brick' or 'panel', base, trim)`: a parede dos andares de cima. `shopTex(name, 'glass' or 'shutter', base, light, neon)`: a fachada da loja.
+- `neon(parent, lamps, text, x, y, z, w, h, 0xff3d6e, {face: 'z', vertical, range, power})`: letreiro aceso que também ilumina a rua.
+- `streetLamp(parent, lamps, x, z, turn)`: lampião de sódio. `lampGlow(lamps, sprites)`: o brilho ao redor de cada um, a cada quadro.
 
-Effects
-- `new Sprites(max, parent)`: then every frame `begin()`, `put(kind, x, y, z, size, r, g, b, a, {add, vel, rot})`, `end()`. Kinds are 0 smoke, 1 glow, 2 streak, 3 speck; `add` adds light, `vel` stretches it into a spark.
-- `bakeFlight([{t0, p, v, r}])`: things that fly, bounce and roll, worked out once. `.at(i, t, out)` gives the place.
+Efeitos
+- `new Sprites(max, parent)`: depois, a cada quadro, `begin()`, `put(kind, x, y, z, size, r, g, b, a, {add, vel, rot})`, `end()`. Tipos: 0 fumaça, 1 brilho, 2 rastro, 3 faísca; `add` soma luz, `vel` estica em faísca.
+- `bakeFlight([{t0, p, v, r}])`: objetos que voam, quicam e rolam, calculados uma vez. `.at(i, t, out)` dá a posição.
 
-Screen
-- `new Stage(canvas)`: the console: small render, wet mirror, ghost, glow, interlace. `.render(t, pose, {ghost, back})`.
-- `makePrompt(el, text)`: the button prompt. `fitText(el, width)`: shrinks a line to fit.
-- `makeStars(el, n)`: the wanted stars. `makeTitle(el, text)`: the gold title.
-- `drawRadar(canvas, {me: {x, z, yaw}, roads: [[x0, z0, x1, z1, width]], blips: [{x, z, c}], metres})`: the round map.
+Tela
+- `new Stage(canvas)`: o console: render pequeno, espelho molhado, ghost, brilho, entrelaçamento. `.render(t, pose, {ghost, back})`.
+- `makePrompt(el, text)`: o aviso de botão. `fitText(el, width)`: encolhe uma linha para caber.
+- `makeStars(el, n)`: as estrelas de procurado. `makeTitle(el, text)`: o título dourado.
+- `drawRadar(canvas, {me: {x, z, yaw}, roads: [[x0, z0, x1, z1, width]], blips: [{x, z, c}], metres})`: o mapa redondo.
 
-Two rules: every position comes from `t` alone (no running totals, no `rnd()` in `pose`), because the ghost draws each frame twice and frames render in any order. And the kit's `#hud` pieces live in the page's HTML, so leave them there and hide what you don't use.
+Duas regras: toda posição vem só de `t` (sem acumuladores, sem `rnd()` em `pose`), porque o ghost desenha cada quadro duas vezes e os quadros renderizam em qualquer ordem. E as peças `#hud` do kit ficam no HTML da página, então deixe-as lá e oculte as que não usar.
 
-## Taste
-- An ordinary person doing something absurdly serious. One gag, one crash, one title.
-- The look is soft, not pixelated: blurry textures, light in patches, fog, a faint ghost behind fast things. Hard pixels and wobbly corners are `/low-poly`.
-- Keep the camera low and close, and put something bright on the wet ground.
-- Draw your own city, people and shop names. Don't use a real game's title, logo, map, font or characters.
-- Nobody gets hurt: fruit, boxes and hubcaps fly, people jump aside.
-- Named after the look of PS2-era games; not affiliated with Sony, PlayStation or any game studio.
+## Gosto
+- Uma pessoa comum fazendo algo absurdamente sério. Uma piada, uma batida, um título.
+- O visual é macio, não pixelado: texturas desfocadas, luz em manchas, neblina, um rastro fraco atrás de objetos rápidos. Pixels duros e cantos oscilantes são `/low-poly`.
+- Mantenha a câmera baixa e próxima, e coloque algo brilhante no chão molhado.
+- Desenhe sua própria cidade, pessoas e nomes de lojas. Não use título, logo, mapa, fonte ou personagens de jogos reais.
+- Ninguém se machuca: frutas, caixas e calotas voam, as pessoas se afastam de um salto.
+- Nomeado a partir do visual dos jogos da era PS2; sem afiliação com Sony, PlayStation ou nenhum estúdio.

@@ -78,8 +78,8 @@ def main():
         script = ' '.join(json.loads(raw)) if sys.argv[2].endswith('.json') else raw
     ws = timings(path, script)
     out = os.path.splitext(path)[0] + '.words.json'
-    with open(out, 'w') as f:
-        json.dump(ws, f, indent=0)
+    with open(out, 'w', encoding='utf-8') as f:
+        json.dump(ws, f, indent=0, ensure_ascii=False)
     line = []
     for w in ws:
         line.append(f"{w['w']}@{w['s']:.2f}")

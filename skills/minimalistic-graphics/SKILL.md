@@ -1,47 +1,47 @@
 ---
 name: minimalistic-graphics
-description: Makes a minimal black-and-white line-art animation for a reel. Thin outlined steps rise one by one, a white dot hops up them, and at the top an orbit draws around it and a short second line swaps in. One quiet lowercase line of text on top. Use when the user runs /minimalistic-graphics or asks for simple black and white motion graphics, a calm self-improvement visual or line art with one moving dot.
+description: Cria uma animação minimalista de traços em preto e branco para um reel, com legendas em português do Brasil. Degraus contornados por linhas finas sobem um a um, um ponto branco salta de degrau em degraus, e no topo uma órbita se desenha ao redor dele enquanto uma segunda frase curta entra. Uma única linha calma em minúsculas no topo. Use quando o usuário executar /minimalistic-graphics ou pedir motion graphics simples em preto e branco, um visual calmo de autodesenvolvimento ou arte de linhas com um ponto em movimento.
 ---
 
 # /minimalistic-graphics
 
 ```
 ┌──────────────────────┐
-│ every step feels     │  one lowercase line (swaps to line two at the top)
-│ small.         (•)   │  orbit + ring + sparks around the dot
+│ cada passo parece    │  uma linha em minúsculas (troca pela segunda no topo)
+│ pequeno.       (•)   │  órbita + anel + faíscas ao redor do ponto
 │              ┌──┐    │
-│         ┌──┐ │  │    │  hairline steps rise, the dot hops up them
+│         ┌──┐ │  │    │  degraus de linha fina sobem, o ponto salta por eles
 │    ┌──┐ │  │ │  │    │
 │ ┌──┐  │ │  │ │  │    │
 └──────────────────────┘
 ```
 
-## First use
-This skill's folder is the "Base directory" Claude Code shows when it loads it.
+## Primeiro uso
+A pasta desta skill é o "Base directory" que o Claude Code mostra ao carregá-la.
 ```bash
 SKILL_DIR="<base directory of this skill>"
 KIT=$(python3 -c 'import os,sys;print(os.path.realpath(os.path.join(sys.argv[1],"..","..","kit")))' "$SKILL_DIR")
 [ -s "$KIT/vendor/gsap.min.js" ] || bash "$KIT/setup.sh"
 ```
-Needs ffmpeg and Node.
+No Windows, execute a instalação com `powershell -ExecutionPolicy Bypass -File ...\kit\setup.ps1`; em sistemas Unix, use `./install.sh`. Precisa de ffmpeg e Node.
 
-## Steps
-1. **Words.** Split the user's idea into two short lines: a setup and a turn ("every step feels small." / "until you look back."). Each line under about 30 characters, lowercase, ending with a full stop. One line is fine too.
-2. **Spec.** Write `<name>.minimal.json` (below).
-3. **Build.** Run `python3 "$SKILL_DIR/build.py" <spec.json>`. It takes about 10 seconds. Add `--snap 2.4` for a quick PNG.
-4. **Check** the sheet: the text sits on one line, and the last frames show the orbit around the dot.
-5. **Hand over** the mp4 path.
+## Passos
+1. **Palavras.** Divida a ideia do usuário em duas frases curtas: uma preparação e uma virada ("cada passo parece pequeno." / "até você olhar para trás."). Cada linha com menos de ~30 caracteres, em minúsculas, terminando com ponto. Uma linha só também funciona.
+2. **Spec.** Escreva `<name>.minimal.json` (abaixo).
+3. **Build.** Execute `python3 "$SKILL_DIR/build.py" <spec.json>`. Leva cerca de 10 segundos. Adicione `--snap 2.4` para um PNG rápido.
+4. **Confira** a folha: o texto cabe em uma linha e os últimos quadros mostram a órbita ao redor do ponto.
+5. **Entregue** o caminho do mp4.
 
 ## Spec
 ```json
-{"lines": ["every step feels small.", "until you look back."], "steps": 5, "light": false}
+{"lines": ["cada passo parece pequeno.", "até você olhar para trás."], "steps": 5, "light": false}
 ```
-- **`lines`**: 1 or 2 lines. Line two appears when the dot reaches the top.
-- **`steps`**: 3 to 7. More steps hop faster, and the video gets a little longer (3.8 s with 5 steps).
-- **`light`**: black lines on white.
-- **`hold`** (optional): extra seconds at the end. **`out`** (optional): the output path.
+- **`lines`**: 1 ou 2 linhas. A segunda aparece quando o ponto chega ao topo.
+- **`steps`**: de 3 a 7. Mais degraus fazem os saltos mais rápidos e o vídeo um pouco mais longo (3,8 s com 5 degraus).
+- **`light`**: linhas pretas sobre fundo branco.
+- **`hold`** (opcional): segundos extras no fim. **`out`** (opcional): caminho de saída.
 
-## Taste
-- Quiet and plain. Lowercase, no emojis, no bold, no exclamation marks.
-- The idea should be about steady progress (habits, compounding, patience), because the picture is a dot climbing steps.
-- For another motif (a maze, a line that wanders, a circle that fills), copy `template.html` and change the shapes. Keep the rules: pure black, hairline white strokes, one solid white dot, one line of text.
+## Gosto
+- Calmo e simples. Minúsculas, sem emojis, sem negrito, sem pontos de exclamação.
+- A ideia deve ser sobre progresso constante (hábitos, efeito composto, paciência), porque a imagem é um ponto subindo degraus.
+- Para outro motivo (um labirinto, uma linha que vagueia, um círculo que se preenche), copie `template.html` e mude as formas. Mantenha as regras: preto puro, traços brancos finíssimos, um ponto branco sólido, uma linha de texto.

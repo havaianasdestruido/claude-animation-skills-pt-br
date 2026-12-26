@@ -1,60 +1,60 @@
 ---
 name: breakdown
-description: Makes a 3D exploded-view animation for a reel. A phone floats on a dark studio backdrop, comes apart layer by layer (glass, screen, frame, board and battery, back), and each part gets a thin leader line and a label. Use when the user runs /breakdown or asks for an exploded view, a "what's inside" teardown or a labelled 3D breakdown of a device.
+description: Cria uma animação 3D em vista explodida para um reel, com títulos e legendas em português do Brasil. Um celular flutua sobre um fundo escuro de estúdio e se separa camada por camada (vidro frontal, tela, moldura, placa e bateria, traseira), e cada peça recebe uma linha guia fina e um rótulo. Use quando o usuário executar /breakdown ou pedir uma vista explodida, uma abertura "o que tem dentro" ou uma decomposição 3D rotulada de um dispositivo.
 ---
 
 # /breakdown
 
 ```
 ┌──────────────────────┐
-│ PHONE / EXPLODED VIEW│  mono header
-│   ▱▱▱▱▱▱ ──── 01 Glass
-│   ▱ 9:41 ▱ ── 02 Screen
-│   ▱▱▱▱▱▱ ──── 03 Frame │  layers lift apart, the phone turns slowly
-│   ▱▱▱▱▱▱ ──── 04 Board │  leader lines draw out to the labels
-│   ▱▱▱▱▱▱ ──── 05 Battery
-│   ▱▱▱▱▱▱ ──── 06 Back  │
+│ CELULAR / VISTA EXPLODIDA │  cabeçalho monoespaçado
+│   ▱▱▱▱▱▱ ──── 01 Vidro frontal
+│   ▱ 9:41 ▱ ── 02 Tela OLED
+│   ▱▱▱▱▱▱ ──── 03 Moldura │  as camadas se separam, o celular gira devagar
+│   ▱▱▱▱▱▱ ──── 04 Placa   │  linhas guia saem até os rótulos
+│   ▱▱▱▱▱▱ ──── 05 Bateria
+│   ▱▱▱▱▱▱ ──── 06 Traseira│
 └──────────────────────┘
 ```
 
-## First use
-This skill's folder is the "Base directory" Claude Code shows when it loads it.
+## Primeiro uso
+A pasta desta skill é o "Base directory" que o Claude Code mostra ao carregá-la.
 ```bash
 SKILL_DIR="<base directory of this skill>"
 KIT=$(python3 -c 'import os,sys;print(os.path.realpath(os.path.join(sys.argv[1],"..","..","kit")))' "$SKILL_DIR")
 [ -s "$KIT/node_modules/three/build/three.module.js" ] || bash "$KIT/setup.sh"
 ```
-Needs ffmpeg and Node. It renders with WebGL in headless Chrome.
+No Windows, execute a instalação com `powershell -ExecutionPolicy Bypass -File ...\kit\setup.ps1`; em sistemas Unix, use `./install.sh`. Precisa de ffmpeg e Node. A renderização usa WebGL no Chrome headless.
 
-## Steps
-1. **Labels.** Ask what the breakdown is for. The model is a phone, so the labels are the user's take on its six layers, top first: the cover glass, the display, the frame, the logic board, the battery and the back. Labels can be literal ("Battery / 3,582 mAh") or a joke ("Battery / never enough").
-2. **Spec.** Write `<name>.breakdown.json` (below).
-3. **Build.** Run `python3 "$SKILL_DIR/build.py" <spec.json>`. A 3D render takes about 1.5 minutes, most of it HyperFrames waiting on WebGL (a `sub_timeline_readiness_timeout` warning is normal). Run with `--snap 3.8` first to check the labels.
-4. **Check** the sheet: every label sits right of the phone and inside the red frame, and the numbers run 01 to 06 from top to bottom.
-5. **Hand over** the mp4 path.
+## Passos
+1. **Rótulos.** Pergunte para que serve a decomposição. O modelo é um celular, então os rótulos são a leitura do usuário sobre suas seis camadas, de cima para baixo: o vidro de proteção, o display, a moldura, a placa lógica, a bateria e a traseira. Podem ser literais ("Bateria / 3.582 mAh") ou uma piada ("Bateria / nunca chega").
+2. **Spec.** Escreva `<name>.breakdown.json` (abaixo).
+3. **Build.** Execute `python3 "$SKILL_DIR/build.py" <spec.json>`. Uma renderização 3D leva cerca de 1,5 minuto, quase todo em HyperFrames esperando o WebGL (um aviso `sub_timeline_readiness_timeout` é normal). Rode primeiro com `--snap 3.8` para conferir os rótulos.
+4. **Confira** a folha: todo rótulo fica à direita do celular e dentro da moldura vermelha, e os números vão de 01 a 06 de cima para baixo.
+5. **Entregue** o caminho do mp4.
 
 ## Spec
 ```json
 {
-  "title": "Phone", "subtitle": "Exploded view",
-  "labels": [["Cover glass", "toughened · 0.6 mm"], ["OLED display", "6.3 in · 120 Hz"], ["Titanium frame", "grade 5 · 7.8 mm"],
-             ["Logic board", "3 nm chip · 8 GB"], ["Battery", "3,582 mAh"], ["Back glass", "matte · magnet ring"]],
-  "time": "9:41", "date": "Saturday 1 November", "accent": "#F08A5D"
+  "title": "Celular", "subtitle": "Vista explodida",
+  "labels": [["Vidro frontal", "temperado · 0,6 mm"], ["Tela OLED", "6,3 pol · 120 Hz"], ["Moldura titânio", "grau 5 · 7,8 mm"],
+             ["Placa lógica", "chip 3 nm · 8 GB"], ["Bateria", "3.582 mAh"], ["Vidro traseiro", "fosco · anel de ímã"]],
+  "time": "9:41", "date": "Sábado, 1º de novembro", "accent": "#F08A5D"
 }
 ```
-- **`labels`**: exactly 6, top layer first, each `["Name", "short note"]`. Names up to about 16 characters, notes about 22. `["", ""]` hides a label. The numbers are added in screen order.
-- **`title`** / **`subtitle`**: the header, shown in capitals.
-- **`time`** / **`date`**: what the lock screen shows.
-- **`accent`**: label numbers, leader dots and the battery stripe (hex).
-- **`hold`** (optional): extra seconds at the end. **`out`** (optional): the output path.
+- **`labels`**: exatamente 6, da camada de cima para baixo, cada um `["Nome", "nota curta"]`. Nomes até ~16 caracteres, notas até ~22. `["", ""]` oculta um rótulo. Os números são acrescentados em ordem na tela.
+- **`title`** / **`subtitle`**: o cabeçalho, mostrado em maiúsculas.
+- **`time`** / **`date`**: o que aparece na tela de bloqueio.
+- **`accent`**: números dos rótulos, pontos das linhas guia e a faixa da bateria (hex).
+- **`hold`** (opcional): segundos extras no fim. **`out`** (opcional): caminho de saída.
 
-## Another object
-The spec changes words, not shapes. For another flat, layered object (a tablet, a laptop lid, a card wallet, a smartwatch), copy `"$SKILL_DIR/template.html"` next to the spec and add `"template": "template.html"` to the spec. In the copy:
-- `PW`, `PL`, `PR` set the outline (width, length, corner radius). `slab(w, l, r, thickness, material)` makes one rounded layer, and `tex(w, h, draw)` paints a canvas texture onto it (see the battery and the screen).
-- Each `part(y)` is one layer; `y` is how high it floats when exploded. `Y0` holds the heights when assembled, and `ORDER` says which layer leaves first.
-- `ANCHORS` says where each label's leader line starts: `[part index, [x, y, z] on that part]`.
-Check with `--snap 1.0,3.8` after every change: assembled at 1.0, exploded and labelled at 3.8.
+## Outro objeto
+A spec muda palavras, não formas. Para outro objeto plano e em camadas (um tablet, a tampa de um notebook, uma carteira de cartões, um smartwatch), copie `"$SKILL_DIR/template.html"` ao lado da spec e adicione `"template": "template.html"` à spec. Na cópia:
+- `PW`, `PL`, `PR` definem o contorno (largura, comprimento, raio de canto). `slab(w, l, r, thickness, material)` cria uma camada arredondada, e `tex(w, h, draw)` pinta uma textura de canvas nela (veja a bateria e a tela).
+- Cada `part(y)` é uma camada; `y` é a altura em que ela flutua quando explodida. `Y0` guarda as alturas montadas, e `ORDER` define qual camada sai primeiro.
+- `ANCHORS` indica onde começa a linha guia de cada rótulo: `[índice da peça, [x, y, z] nessa peça]`.
+Confira com `--snap 1.0,3.8` após cada mudança: montado em 1.0, explodido e rotulado em 3.8.
 
-## Taste
-- Six labels at most, short and plain. Notes are facts or one dry joke, never slogans.
-- Keep the dark backdrop and the right-hand label column; the text stays clear of the phone.
+## Gosto
+- No máximo seis rótulos, curtos e diretos. As notas são fatos ou uma piada seca, nunca slogans.
+- Mantenha o fundo escuro e a coluna de rótulos à direita; o texto fica longe do celular.

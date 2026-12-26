@@ -23,8 +23,9 @@ A pasta deste skill é o "Base directory" que o Claude Code mostra ao carregá-l
 SKILL_DIR="<base directory of this skill>"
 ENGINE="$SKILL_DIR/engine"
 KIT=$(python3 -c 'import os,sys;print(os.path.realpath(os.path.join(sys.argv[1],"..","..","kit")))' "$SKILL_DIR")
-[ -x "$KIT/.venv/bin/python" ] && [ -d "$KIT/models" ] || bash "$KIT/setup.sh" --voice   # ~600 MB de modelos de voz e alinhamento, uma vez
-PY="$KIT/.venv/bin/python"; export NODE_PATH="$KIT/node_modules"
+PY="$KIT/.venv/bin/python"; [ -x "$PY" ] || PY="$KIT/.venv/Scripts/python.exe"
+[ -x "$PY" ] && [ -d "$KIT/models" ] || { if [ -x "$KIT/.venv/Scripts/python.exe" ]; then powershell -ExecutionPolicy Bypass -File "$KIT/setup.ps1" -Voice; else bash "$KIT/setup.sh" --voice; fi; }   # ~600 MB de modelos de voz e alinhamento, uma vez
+export NODE_PATH="$KIT/node_modules"
 ```
 Precisa de ffmpeg, Node e Python 3.9+; para a voz e o alinhamento, Python 3.10 a 3.13. No macOS/Linux, `./install.sh --voice` (ou o comando acima) baixa os modelos de voz e alinhamento — cerca de 600 MB, uma única vez. Se o `python3` do macOS for 3.9, instale `brew install python@3.12`; o setup encontra a versão nova. Para ver o exemplo: `cp -r "$ENGINE/template" ~/reels/pirate && bash "$ENGINE/make.sh" ~/reels/pirate`.
 

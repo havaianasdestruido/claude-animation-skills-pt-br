@@ -1,55 +1,55 @@
 ---
 name: low-poly
-description: Makes a PS1/N64-era low-poly 3D animation for a reel, in the style of "low poly shorts". Chunky low-resolution pixels, wobbly vertices, dithering, flat warm lighting and small yellow captions with a thin black outline. The built-in scene is a train platform: a dog sits and waits, a train brakes in and pulls away, and he is still there in the snow. Use when the user runs /low-poly or asks for a low-poly, PS1-style, retro 3D or "low poly shorts" animation.
+description: Cria uma animação 3D low-poly era PS1/N64 para um reel, com legendas em português do Brasil, no estilo de "low poly shorts". Pixels grandes e grosseiros, vértices oscilantes, dithering, iluminação quente e plana e legendas amarelas pequenas com contorno preto fino. A cena embutida é uma plataforma de trem: um cachorro sentado espera, o trem freia e parte, e ele continua lá na neve. Use quando o usuário executar /low-poly ou pedir uma animação low-poly, estilo PS1, 3D retrô ou "low poly shorts".
 ---
 
 # /low-poly
 
 ```
 ┌──────────────────────┐
-│  [ SHIBUYA ]         │  pixel-font station sign (your names)
+│  [ SHIBUYA ]         │  placa da estação em fonte pixel (nomes seus)
 │  <EBISU  HARAJUKU>   │
-│        ▟▙            │  a cream low-poly dog, sitting
-│ ▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬   │  yellow tactile strip
-│  for almost 10 years │  small yellow caption, thin black outline
-│ ═╪══╪══╪══╪══╪══╪═   │  the train passes here; snow after it
+│        ▟▙            │  um cachorro creme low-poly, sentado
+│ ▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬   │  faixa tátil amarela
+│  por quase 10 anos   │  legenda amarela pequena, contorno preto fino
+│ ═╪══╪══╪══╪══╪══╪═   │  o trem passa por aqui; neve depois dele
 └──────────────────────┘
 ```
 
-## First use
-This skill's folder is the "Base directory" Claude Code shows when it loads it.
+## Primeiro uso
+A pasta desta skill é o "Base directory" que o Claude Code mostra ao carregá-la.
 ```bash
 SKILL_DIR="<base directory of this skill>"
 KIT=$(python3 -c 'import os,sys;print(os.path.realpath(os.path.join(sys.argv[1],"..","..","kit")))' "$SKILL_DIR")
 [ -s "$KIT/vendor/gsap.min.js" ] && [ -d "$KIT/node_modules/three" ] || bash "$KIT/setup.sh"
 ```
-Needs ffmpeg and Node.
+No Windows, execute a instalação com `powershell -ExecutionPolicy Bypass -File ...\kit\setup.ps1`; em sistemas Unix, use `./install.sh`. Precisa de ffmpeg e Node.
 
-## Steps
-1. **Words.** Two captions: the setup while the dog waits, and the turn when the train has gone ("he waited every day" / "for almost 10 years"). Lowercase, no full stops, like the channel's captions. Check the facts of the story.
-2. **Spec.** Write `<name>.lowpoly.json` (below).
-3. **Build.** Run `python3 "$SKILL_DIR/build.py" <spec.json>`. It takes about 1.5 minutes (WebGL in headless Chrome). Add `--snap 3.0` for a quick PNG.
-4. **Check** the sheet: the dog and the captions sit inside the red frame.
-5. **Hand over** the mp4 path.
+## Passos
+1. **Palavras.** Duas legendas: a preparação enquanto o cachorro espera e a virada depois que o trem vai embora ("ele esperava todo dia" / "por quase 10 anos"). Em minúsculas, sem ponto final, como as legendas do canal. Confira os fatos da história.
+2. **Spec.** Escreva `<name>.lowpoly.json` (abaixo).
+3. **Build.** Execute `python3 "$SKILL_DIR/build.py" <spec.json>`. Leva cerca de 1,5 minuto (WebGL no Chrome headless). Adicione `--snap 3.0` para um PNG rápido.
+4. **Confira** a folha: o cachorro e as legendas ficam dentro da moldura vermelha.
+5. **Entregue** o caminho do mp4.
 
 ## Spec
 ```json
-{"lines": ["he waited every day", "for almost 10 years"], "sign": "SHIBUYA", "prev": "EBISU", "next": "HARAJUKU", "snow": true}
+{"lines": ["ele esperava todo dia", "por quase 10 anos"], "sign": "SHIBUYA", "prev": "EBISU", "next": "HARAJUKU", "snow": true}
 ```
-- **`lines`**: line one shows from 0.3 s, line two from 2.6 s, just before the train clears.
-- **`sign`**, **`prev`**, **`next`**: the station sign and the stations either side. A tiny pixel font, so letters, digits, spaces, dots and dashes only. Up to 10 characters print large, up to 20 small.
-- **`snow`**: after the train passes, petals turn to falling snow and a little snow sits on the dog (time has passed). `false` keeps spring.
-- **`hold`** (optional): extra seconds at the end. **`out`** (optional): the output path.
+- **`lines`**: a primeira aparece a partir de 0,3 s, a segunda a partir de 2,6 s, pouco antes de o trem sair de cena.
+- **`sign`**, **`prev`**, **`next`**: a placa da estação e as estações vizinhas. Fonte pixel minúscula, então apenas letras, dígitos, espaços, pontos e hífens. Até 10 caracteres em tamanho grande, até 20 em tamanho pequeno.
+- **`snow`**: depois que o trem passa, as pétalas viram neve caindo e um pouco de neve fica sobre o cachorro (passou o tempo). `false` mantém a primavera.
+- **`hold`** (opcional): segundos extras no fim. **`out`** (opcional): caminho de saída.
 
-Timeline: the dog waits (0–1.2 s), the train hides him (1.2–2.67 s), he is revealed (2.67 s), and he turns his head down the platform (3.45–3.95 s). For a reel that shows only part of the clip, start around 2.75 s to open on the dog.
+Linha do tempo: o cachorro espera (0–1,2 s), o trem o esconde (1,2–2,67 s), ele reaparece (2,67 s) e vira a cabeça na direção da plataforma (3,45–3,95 s). Para um reel que mostra só parte do clipe, comece por volta de 2,75 s para abrir com o cachorro.
 
-## Make another scene
-Copy `template.html` next to the spec, set `"template": "my-scene.html"`, and change the models. Keep what makes the style:
-- Render the scene at 360x640 and show it 3x with nearest-neighbour scaling.
-- Snap vertices a little in the shader and dither the colours.
-- Draw textures in code at 16–64 px with nearest filtering, and keep models to a few boxes, cones and cylinders.
-- Use a wide lens close to the subject, and a small yellow caption about two thirds of the way down.
+## Fazer outra cena
+Copie `template.html` ao lado da spec, defina `"template": "my-scene.html"` e mude os modelos. Mantenha o que faz o estilo:
+- Renderize a cena em 360x640 e exiba 3x com escala nearest-neighbour.
+- Ajuste levemente os vértices no shader e faça dithering das cores.
+- Desenhe as texturas em código a 16–64 px com filtragem nearest, e mantenha os modelos em poucas caixas, cones e cilindros.
+- Use lente grande perto do assunto e uma legenda amarela pequena cerca de dois terços abaixo.
 
-## Taste
-- True, slightly sad or strange stories suit it: animals, history, odd facts.
-- Named after the style of "low poly shorts" videos; not affiliated with any channel.
+## Gosto
+- Histórias verdadeiras, levemente melancólicas ou estranhas combinam: animais, história, fatos curiosos.
+- Nomeado a partir do estilo dos vídeos de "low poly shorts"; sem afiliação com nenhum canal.
